@@ -62,10 +62,10 @@ Files in this repository:
 
 Use this manual for any study that must recommend how a company should enter, scale and win in a market, and that a leadership team will fund or reject. Typical uses:
 
-- A case-study round in a strategy, product or GTM interview.
 - A market-entry or new-segment business case inside a company.
 - A product launch plan that needs pricing, channels and a five-year financial view.
 - An investment memo for a new line of business.
+- A case-study round in a strategy, product or GTM interview.
 
 It is built for business-to-business (B2B) markets with many small customers, such as clinics, shops, schools, transport operators or small manufacturers. Section 10 explains how to adapt it for enterprise sales, consumer markets and heavily regulated products.
 
