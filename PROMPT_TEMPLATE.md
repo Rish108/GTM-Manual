@@ -151,5 +151,5 @@ Change [input] from [old] to [new]. Rerun the model. List every output that chan
 
 **8. Draft the cover email**
 ```text
-Draft a brief, formal email sharing the deck and backup document with [recipient]. Give the recommendation in two sentences with headline numbers. State plainly that the figures rest on public sources and labelled estimates, could not be verified within the timeline and without internal data, and are listed with confidence levels for validation in the pilot. Ask for an online meeting slot.
+Draft a brief, formal email sharing the deck and backup document with [recipient]. Give the recommendation in two sentences with headline numbers.
 ```
