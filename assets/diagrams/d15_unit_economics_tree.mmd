@@ -1,0 +1,36 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph IN["Inputs"]
+    direction TB
+    ARPA["ARPA"]
+    GM["Gross margin"]
+    CH["Churn"]
+    CAC["CAC<br/>Σ channel CAC × share"]
+    IMP["Net implementation<br/>cost − onboarding fee"]
+  end
+  subgraph MID["Building blocks"]
+    direction TB
+    MGP["Monthly gross profit<br/>ARPA ÷ 12 × margin"]
+    LTV["5-year LTV<br/>Σ ARPA × margin × share still active"]
+    AIA["All-in acquisition cost<br/>CAC + net implementation"]
+  end
+  subgraph OUT["Tests"]
+    direction TB
+    PB{{"Payback<br/>all-in ÷ monthly gross profit<br/>guardrail ≤ 12 months"}}
+    LC{{"LTV : CAC<br/>LTV ÷ all-in<br/>guardrail ≥ 3×"}}
+  end
+  ARPA --> MGP
+  GM --> MGP
+  ARPA --> LTV
+  GM --> LTV
+  CH --> LTV
+  CAC --> AIA
+  IMP --> AIA
+  MGP --> PB
+  AIA --> PB
+  LTV --> LC
+  AIA --> LC
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class PB,LC key
+  class ARPA,GM,CAC,IMP,MGP,AIA,LTV,CH soft

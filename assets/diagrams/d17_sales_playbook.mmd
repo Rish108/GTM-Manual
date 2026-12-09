@@ -1,0 +1,15 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph W["Win the meeting"]
+    direction LR
+    S1["1 · Lead<br/>partner, association event<br/>or insurer camp"] --> S2["2 · Free 2-hour claims audit<br/>last 30 discharges"] --> S3["3 · Demo on the<br/>hospital's own data"]
+  end
+  subgraph C["Close and prove"]
+    direction LR
+    S4["4 · Proposal<br/>tier, bundle, 14-day go-live"] --> S5["5 · Owner-doctor signs<br/>cycle 4–6 weeks"] --> S6["6 · Value review<br/>at day 45"]
+  end
+  W --> C
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class S2 key
+  class S1,S3,S4,S5,S6 soft

@@ -1,0 +1,25 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph DR["Drivers"]
+    direction TB
+    REV["Hospital revenue<br/>beds × occupancy × 365<br/>× revenue per bed-day × uplift"]
+    INS["Insured revenue<br/>revenue × insured share"]
+    STAFF["Staff freed<br/>1.5 FTE × ₹3 lakh"]
+    REV ~~~ INS ~~~ STAFF
+  end
+  subgraph BL["Benefit lines"]
+    direction TB
+    L1["Billing leakage recovered<br/>1.0% of revenue"]
+    L2["Fewer claim deductions<br/>1.5% of insured revenue"]
+    L3["Faster claim cash<br/>15 days × 12% cost of capital"]
+    L4["Staff time"]
+    L5["Pharmacy losses avoided<br/>20% share × 1%"]
+    L1 ~~~ L2 ~~~ L3 ~~~ L4 ~~~ L5
+  end
+  DR --> BL
+  BL --> BEN["Total yearly benefit"]
+  BEN --> ROI{{"Return = benefit ÷ all-in cost<br/>all-in = software + bundle + onboarding ÷ 3<br/>passes if ≥ 2× at half the benefit"}}
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class BEN,ROI key
+  class REV,INS,STAFF,L1,L2,L3,L4,L5 soft

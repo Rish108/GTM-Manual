@@ -1,0 +1,23 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph F["Frame"]
+    direction TB
+    S0["0 · Clarify the brief<br/>up to 3 questions"] --> S1["1 · Refine the brief<br/>into a prompt"]
+  end
+  subgraph E["Build the evidence"]
+    direction TB
+    S2["2 · Research<br/>log source and date"] --> S3["3 · Build the model<br/>all numbers"]
+  end
+  subgraph O["Build the outputs"]
+    direction TB
+    S4["4 · Storyline<br/>titles only"] --> S5["5 · Deck"] --> S6["6 · Backup document"]
+  end
+  subgraph C["Control and ship"]
+    direction TB
+    S7{{"7 · Verify<br/>fails: back to step 3"}} --> S8["8 · Deliver"] --> S9["9 · Iterate<br/>input changes: back to step 3"]
+  end
+  F --> E --> O --> C
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class S3 key
+  class S0,S1,S2,S4,S5,S6,S7,S8,S9 soft

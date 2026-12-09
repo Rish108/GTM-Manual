@@ -1,0 +1,19 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph R1["Recompute"]
+    direction LR
+    A["An input changes"] --> B["Rerun gtm_model.py<br/>and make_charts.py"] --> C["List changed figures<br/>old → new"]
+  end
+  subgraph R2["Propagate"]
+    direction LR
+    D["Search deck and document<br/>for each old figure"] --> E["Check knock-ons that are not<br/>numbers: titles, risks,<br/>staffing, cover email"]
+  end
+  subgraph R3["Record and reissue"]
+    direction LR
+    F["Add a dated<br/>revision note"] --> G["Regenerate Word and PDF<br/>copies and diagrams"]
+  end
+  R1 --> R2 --> R3
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class B key
+  class A,C,D,E,F,G soft

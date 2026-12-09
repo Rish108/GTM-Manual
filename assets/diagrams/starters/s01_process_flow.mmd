@@ -1,0 +1,15 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph R1["Stage 1: replace"]
+    direction LR
+    A["Step 1<br/>owner or detail"] --> B["Step 2<br/>owner or detail"] --> C["Step 3<br/>owner or detail"]
+  end
+  subgraph R2["Stage 2: replace"]
+    direction LR
+    D["Step 4<br/>owner or detail"] --> E["Step 5<br/>the outcome"]
+  end
+  R1 --> R2
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class E key
+  class A,B,C,D soft

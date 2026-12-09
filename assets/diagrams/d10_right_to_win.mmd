@@ -1,0 +1,18 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TD
+  A["A company asset<br/>e.g. network reach, brand, an investee product"] --> Q1{{"Does the customer value it?"}}
+  Q1 -- no --> X["Not relevant<br/>leave it out of the pitch"]
+  Q1 -- yes --> Q2{{"Does it lower the customer's cost<br/>or raise value vs alternatives?"}}
+  Q2 -- no --> T["Table stakes<br/>needed, not a reason to win"]
+  Q2 -- yes --> Q3{{"Hard for rivals to copy<br/>within about two years?"}}
+  Q3 -- no --> TA["Temporary edge<br/>move fast"]
+  Q3 -- yes --> W["Right to win<br/>lead with it"]
+  G["A capability gap<br/>e.g. sector sales skills"] --> Q4{{"Core to winning<br/>and slow to build?"}}
+  Q4 -- yes --> P["Partner or buy"]
+  Q4 -- no --> BLD["Build or hire"]
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef neutral fill:#f5f5f5,stroke:#c2c2c2,color:#191919
+  class W key
+  class A,G,T,TA,P,BLD,Q1,Q2,Q3,Q4 soft
+  class X neutral

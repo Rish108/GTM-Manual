@@ -1,0 +1,15 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  R["Research<br/>sourced, dated facts"] --> M["Model<br/>every number"]
+  M --> S["Storyline<br/>titles only"]
+  S --> D["Executive deck"]
+  S --> B["Backup document"]
+  D --> V{{"Verify"}}
+  B --> V
+  V -- passes --> X["Deliver<br/>links + Word + PDF"]
+  V -- fails --> M
+  X -. an input changes .-> M
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class M key
+  class R,S,D,B,X,V soft

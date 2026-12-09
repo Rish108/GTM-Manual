@@ -1,0 +1,11 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TD
+  A["Item to classify"] --> Q1{{"Question 1?"}}
+  Q1 -- no --> X["Outcome A<br/>what to do"]
+  Q1 -- yes --> Q2{{"Question 2?"}}
+  Q2 -- no --> Y["Outcome B<br/>what to do"]
+  Q2 -- yes --> Z["Outcome C<br/>what to do"]
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class Z key
+  class A,Q1,Q2,X,Y soft

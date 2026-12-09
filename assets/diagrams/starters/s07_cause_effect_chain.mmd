@@ -1,0 +1,23 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph F["Force"]
+    direction TB
+    f1["Force 1"]
+    f2["Force 2"]
+  end
+  subgraph D["What the customer must now do"]
+    direction TB
+    d1["Action 1"]
+    d2["Action 2"]
+  end
+  subgraph P["What the product must have"]
+    direction TB
+    p1["Requirement 1"]
+    p2["Requirement 2"]
+  end
+  f1 --> d1 --> p1
+  f2 --> d2 --> p2
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class p1,p2 key
+  class f1,f2,d1,d2 soft

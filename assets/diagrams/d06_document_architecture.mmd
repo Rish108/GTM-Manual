@@ -1,0 +1,27 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  MODEL[("Financial model<br/>gtm_model.py")]
+  subgraph A["Foundations"]
+    direction TB
+    s1["1 Purpose and conventions"] --- s2["2 Assumptions register"]
+  end
+  subgraph B["Where to play"]
+    direction TB
+    s3["3 Market sizing"] --- s4["4 Adoption forces"] --- s5["5 Competition and<br/>right to win"]
+  end
+  subgraph C["How to win"]
+    direction TB
+    s6["6 Pains and value case"] --- s7["7 Pricing and packaging"] --- s8["8 Unit economics"] --- s9["9 GTM, onboarding,<br/>implementation"]
+  end
+  subgraph D["Is it worth it"]
+    direction TB
+    s10["10 Projections, scenarios,<br/>sensitivity"] --- s11["11 Risks and mitigations"]
+  end
+  SRC["12 Sources<br/>back every fact"]
+  MODEL ==> A
+  A --> B --> C --> D
+  SRC -.-> D
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class MODEL,SRC key
+  class s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11 soft

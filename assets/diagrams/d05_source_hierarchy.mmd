@@ -1,0 +1,18 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  L1["1 · Official and regulatory sources<br/>ministries, regulators, scheme dashboards, gazettes"]
+  L2["2 · Industry bodies and consultancy reports"]
+  L3["3 · Company disclosures<br/>annual reports, results, prospectuses"]
+  L4["4 · Credible press and trade journals"]
+  L5["5 · Vendor websites and marketplaces<br/>prices and product scope only, labelled as vendor claims"]
+  L1 --> L2 --> L3 --> L4 --> L5
+  classDef t1 fill:#0f4a96,stroke:#0f4a96,color:#ffffff
+  classDef t2 fill:#1b64be,stroke:#1b64be,color:#ffffff
+  classDef t3 fill:#257de0,stroke:#257de0,color:#ffffff
+  classDef t4 fill:#84b9f3,stroke:#84b9f3,color:#191919
+  classDef t5 fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class L1 t1
+  class L2 t2
+  class L3 t3
+  class L4 t4
+  class L5 t5

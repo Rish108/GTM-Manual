@@ -1,0 +1,27 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph V["Volume"]
+    direction LR
+    NEW["New customers"] --> LIVE["Customers live<br/>opening + new − lost"]
+    CH["Churn"] --> LIVE
+  end
+  subgraph RV["Revenue"]
+    direction LR
+    SUB["Subscription<br/>average live × ARPA"] ~~~ VAS["Value-added services"] ~~~ ONB["Onboarding fees<br/>in revenue, not in gross profit"]
+  end
+  GP["Gross profit<br/>subscription × margin + services × margin"]
+  subgraph C["Operating costs"]
+    direction LR
+    SM["Sales and marketing<br/>new × CAC + brand"] ~~~ IM["Implementation<br/>new × cost per go-live"] ~~~ FX["Product, engineering, G&A"]
+  end
+  EB["EBITDA<br/>gross profit − operating costs"]
+  CASH["Cumulative cash<br/>lowest point = peak funding"]
+  V --> RV --> GP --> EB
+  C --> EB
+  EB --> CASH
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef warn fill:#fdecec,stroke:#ec4647,color:#191919
+  class EB,CASH key
+  class NEW,LIVE,SUB,ONB,VAS,CH,GP soft
+  class SM,IM,FX warn

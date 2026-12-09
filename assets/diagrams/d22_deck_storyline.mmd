@@ -1,0 +1,22 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph A1["Answer"]
+    s1["1 Cover"] --> s2["2 Executive summary"]
+  end
+  subgraph A2["Where to play"]
+    s3["3 Market"] --> s4["4 Why now"] --> s5["5 Segments"]
+  end
+  subgraph A3["How to win"]
+    s6["6 Problem and value"] --> s7["7 Competition"] --> s8["8 Right to win"] --> s9["9 Offer"]
+  end
+  subgraph A4["How it works and pays"]
+    s10["10 Unit economics"] --> s11["11 Go-to-market"] --> s12["12 Onboarding"] --> s13["13 Roadmap"] --> s14["14 Financials"]
+  end
+  subgraph A5["Decision"]
+    s15["15 Risks and the ask"]
+  end
+  A1 --> A2 --> A3 --> A4 --> A5
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class s2,s15 key
+  class s1,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14 soft

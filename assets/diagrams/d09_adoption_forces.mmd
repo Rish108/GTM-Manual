@@ -1,0 +1,28 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph F["Force"]
+    f1["IRDAI: 1-hour cashless,<br/>3-hour discharge"]
+    f2["NHCX: one claims gateway,<br/>standard format"]
+    f3["PM-JAY: online pre-auth<br/>and claims"]
+    f4["ABDM: facility registry,<br/>ABHA-linked records"]
+  end
+  subgraph D["What the hospital must now do"]
+    d1["Complete digital files at<br/>admission and discharge"]
+    d2["Send claims in the<br/>standard digital format"]
+    d3["Work in NHA's online system<br/>and package rates"]
+    d4["List on the registry; use<br/>certified software"]
+  end
+  subgraph P["What the product must have"]
+    p1["Insurance desk with<br/>pre-auth checklists"]
+    p2["Ready NHCX connector"]
+    p3["PM-JAY package masters<br/>and claim checks"]
+    p4["ABDM-certified records"]
+  end
+  f1 --> d1 --> p1
+  f2 --> d2 --> p2
+  f3 --> d3 --> p3
+  f4 --> d4 --> p4
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  class f1,f2,f3,f4,d1,d2,d3,d4 soft
+  class p1,p2,p3,p4 key

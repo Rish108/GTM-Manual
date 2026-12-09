@@ -1,0 +1,18 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TD
+  A["Model input"] --> Q1{{"Stated directly by an<br/>official or primary source?"}}
+  Q1 -- yes --> H["High"]
+  Q1 -- no --> Q2{{"Derived from sources, or a<br/>benchmark with a clear build-up?"}}
+  Q2 -- yes --> M["Medium"]
+  Q2 -- no --> L["Low<br/>judgement or weak source"]
+  H --> U1["Use as stated;<br/>cite with date"]
+  M --> U2["Show the build-up;<br/>vary it in scenarios"]
+  L --> U3["Link to a pilot test<br/>and a sensitivity row"]
+  classDef hi fill:#0f4a96,stroke:#0f4a96,color:#ffffff
+  classDef md fill:#84b9f3,stroke:#84b9f3,color:#191919
+  classDef lo fill:#fdecec,stroke:#ec4647,color:#191919
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class H hi
+  class M md
+  class L lo
+  class A,U1,U2,U3,Q1,Q2 soft

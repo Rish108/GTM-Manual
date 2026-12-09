@@ -1,0 +1,19 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TD
+  Q{{"What grows when the customer gets more value?"}}
+  Q -- "capacity: beds, rooms, seats" --> U["Price per unit of capacity<br/>predictable; scales with size"]
+  Q -- users --> US["Price per user<br/>risk: penalises adding staff"]
+  Q -- transactions --> TX["Price per transaction<br/>risk: unpredictable bills"]
+  Q -- "no clear driver" --> FL["Flat tiers by size band"]
+  U --> C1{{"Typical bill inside the independent market range,<br/>and at most one-third of the customer's yearly benefit?"}}
+  US --> C1
+  TX --> C1
+  FL --> C1
+  C1 -- yes --> T["Set 3 tiers; put the key value<br/>module in the middle tier"]
+  C1 -- no --> RE["Re-price or re-package,<br/>then test again"]
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef warn fill:#fdecec,stroke:#ec4647,color:#191919
+  class U,T key
+  class FL,Q,C1 soft
+  class US,TX,RE warn

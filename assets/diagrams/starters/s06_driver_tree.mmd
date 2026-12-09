@@ -1,0 +1,16 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph IN["Inputs"]
+    direction TB
+    I1["Input 1"] ~~~ I2["Input 2"] ~~~ I3["Input 3"]
+  end
+  subgraph MID["Building blocks"]
+    direction TB
+    B1["Block 1<br/>formula"] ~~~ B2["Block 2<br/>formula"]
+  end
+  R{{"Result<br/>formula and guardrail"}}
+  IN --> MID --> R
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class R key
+  class I1,I2,I3,B1,B2 soft

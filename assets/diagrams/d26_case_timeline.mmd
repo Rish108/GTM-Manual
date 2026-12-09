@@ -1,0 +1,19 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph B["Build"]
+    direction TB
+    b1["Brief<br/>assignment refined into a<br/>research-and-build prompt"] --> b2["First version<br/>15-slide deck, 12-section<br/>document, financial model"]
+  end
+  subgraph F["Fix"]
+    direction TB
+    f1["Source check<br/>a figure credited to NHCX was<br/>corrected after opening the page"] --> f2["Access<br/>a shared link failed, so Word<br/>and PDF copies were attached"] --> f3["Register gaps<br/>sizing wallets added<br/>with full build-ups"] --> f4["Cost review<br/>fixed costs halved, with build-up,<br/>sensitivity and a new risk"]
+  end
+  subgraph K["Codify"]
+    direction TB
+    k1["This toolkit<br/>manual, model, charts,<br/>diagrams, templates, prompts"]
+  end
+  B --> F --> K
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class k1 key
+  class b1,b2,f1,f2,f3,f4 soft

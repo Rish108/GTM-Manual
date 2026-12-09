@@ -1,0 +1,12 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph X["Five review passes"]
+    direction LR
+    P1["1 · Story<br/>read only the titles"] --> P2["2 · Numbers<br/>every figure ties<br/>to the model"] --> P3["3 · Sources<br/>open every<br/>cited page"]
+    P3 --> P4["4 · Honesty<br/>assumptions and<br/>limits stated"] --> P5["5 · Outsider<br/>a reviewer who<br/>did not build it"]
+  end
+  X --> OK["Submit"]
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class OK key
+  class P1,P2,P3,P4,P5 soft

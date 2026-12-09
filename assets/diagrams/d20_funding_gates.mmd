@@ -1,0 +1,15 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  G1["Gate 1 · Pilot · ₹25 cr<br/>Dec 2026 – Sep 2027"] --> C1("Release test<br/>median go-live ≤ 21 days<br/>3-month retention ≥ 95%<br/>NPS ≥ 40, CAC ≤ ₹1.2 lakh")
+  C1 -- met --> G2["Gate 2 · Scale · ₹35 cr<br/>Oct 2027 – Sep 2028"]
+  G2 --> C2("Release test<br/>partners bring ≥ 50% of new<br/>payback ≤ 12 months<br/>churn ≤ 12%, gross margin ≥ 55%")
+  C2 -- met --> G3["Gate 3 · National · ₹30 cr<br/>Oct 2028 – Mar 2030"]
+  G3 --> R["Base case: EBITDA positive in FY31,<br/>cumulative cash positive in FY32"]
+  C1 -- missed --> FIX["Fix the offer or stop,<br/>before more money is released"]
+  C2 -- missed --> FIX
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef warn fill:#fdecec,stroke:#ec4647,color:#191919
+  class G1,G2,G3 key
+  class C1,C2,R soft
+  class FIX warn

@@ -1,0 +1,22 @@
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph T["1 · Triangulate the count"]
+    direction LR
+    A["Method A<br/>providers × share in scope<br/>39,764"]
+    B["Method B<br/>capacity × share ÷ average size<br/>25,259"]
+    F["Floor check<br/>PM-JAY private hospitals<br/>14,194 at least"]
+    A ~~~ B ~~~ F
+  end
+  subgraph S["2 · Fix the base and segment it"]
+    direction LR
+    R["Range<br/>25,000–40,000"] --> BC["Base case<br/>35,000"] --> SB["Size bands<br/>core market 29,644"] --> SG["Segments S1–S4<br/>count × wallet"]
+  end
+  subgraph V["3 · Value it, FY32"]
+    direction LR
+    TAM["TAM<br/>₹1,797 cr"] --> SAM["SAM<br/>₹1,096 cr"] --> SOM["SOM<br/>₹248 cr, built bottom-up"]
+  end
+  T --> S --> V
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class BC,SOM key
+  class A,B,F,R,SB,SG,TAM,SAM soft
