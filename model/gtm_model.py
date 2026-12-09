@@ -129,6 +129,7 @@ CONFIG = {
         "ga_partner_cr": [5.0, 6.0, 7.0, 8.0, 9.0],
         "brand_cr": [8, 10, 10, 10, 10],
         "prelaunch_cr": 8,
+        "golives_per_implementer": 25,  # 2 at a time, 3-4 weeks each (capacity check)
     },
 
     # ---- 4. Customer ROI ----------------------------------------------------
