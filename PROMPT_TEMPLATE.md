@@ -7,7 +7,7 @@ A reusable prompt for briefing an AI research tool (ideally one with web search 
 1. Replace every `{PLACEHOLDER}` in the main prompt. The table below lists them.
 2. Keep values in `[square brackets]` as defaults, or change them.
 3. Run the main prompt. Review the research before the tool writes the plan.
-4. Run the follow-up prompts in order. They catch the errors that went into the Jio study's first draft (see `GTM_STUDY_MANUAL.md`, Section 9).
+4. Run the follow-up prompts in order. Prompts 1–8 catch the errors that went into the Jio study's first draft (see `GTM_STUDY_MANUAL.md`, Section 9); prompts 9 and 10 add and check the charts and diagrams.
 
 | Placeholder | Meaning | Jio example |
 |---|---|---|
@@ -100,6 +100,12 @@ B. Backup document: [8–12] pages, 12 sections
 1 Purpose and conventions · 2 Assumptions register (every model input; columns: # | Assumption | Value | Source or rationale | Confidence) · 3 Market sizing · 4 Adoption and forces · 5 Competition and right to win · 6 Pains and value case · 7 Pricing and terms · 8 Unit economics · 9 GTM, onboarding and implementation · 10 Projections, fixed-cost build-up, scenarios, sensitivity, funding gates, KPIs · 11 Risks · 12 Sources with links and dates.
 Each section starts with a sentence that states its answer and key number.
 
+C. Visuals: one or two per backup section, reused on the slides
+- For each visual give: an action title (a full sentence with the finding), the type, the data and its source, and the slide it supports.
+- Data charts: dot range for market estimates; bars on one axis for TAM / SAM / SOM; bubble chart for segments; waterfall for the customer value case; price lines over the market range; channel bars against guardrails; 100% stacked bars for channel mix; scenario lines; revenue and EBITDA as two panels; cumulative cash with the low point marked; tornado for sensitivity.
+- Diagrams: mind map for pains by persona; three-column chain from forces to product requirements; decision trees for the right to win and the pricing metric; driver trees for the ROI case and unit economics; process flows for the sales playbook and onboarding; channel map; roadmap (Gantt) with funding gates; likelihood × impact grid for risks. Write diagrams as Mermaid code.
+- Rules: never two y-axes; draw charts from the model's numbers; label data directly; red and blue only for loss and gain, with signs printed; label judgement-based positions "illustrative"; about 12 boxes at most per diagram.
+
 QUALITY BAR
 - Specific to {COUNTRY} and practical; no generic advice.
 - Every number cites a source or is labelled as an assumption; numbers match between deck and document.
@@ -151,5 +157,15 @@ Change [input] from [old] to [new]. Rerun the model. List every output that chan
 
 **8. Draft the cover email**
 ```text
-Draft a brief, formal email sharing the deck and backup document with [recipient]. Give the recommendation in two sentences with headline numbers.
+Draft a brief, formal email sharing the deck and backup document with [recipient]. Give the recommendation in two sentences with headline numbers. State plainly that the figures rest on public sources and labelled estimates, could not be verified within the timeline and without internal data, and are listed with confidence levels for validation in the pilot. Ask for an online meeting slot.
+```
+
+**9. Add charts and diagrams**
+```text
+Using the model's latest run, propose a visuals plan: for each backup section (2–11), one message sentence and the chart or diagram that carries it (see GTM_STUDY_MANUAL.md, Section 1.4). Then write the chart code (Python with matplotlib, reading the numbers from the model) and the diagrams as Mermaid code. Give every visual an action title, a subtitle with measure, unit and source, and a caption that says "model output" or names the source.
+```
+
+**10. Check the visuals**
+```text
+Check every chart and diagram against the text and the model: does each number match the latest model run? Does each title state a finding the visual actually shows? Is any chart using two y-axes, colour alone to carry meaning, or a number on every point? Is any 2×2 grid built on judgement without the label "illustrative"? Is any diagram over about 12 boxes? List and fix every problem.
 ```
