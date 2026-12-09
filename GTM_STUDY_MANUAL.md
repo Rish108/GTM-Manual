@@ -2,7 +2,9 @@
 
 **A practitioner's manual for building a go-to-market (GTM) strategy, business plan and backup document**
 
-Version 1.0 · December 2026 · Worked example: Reliance Jio entering India's small-hospital software market (hospitals with fewer than 100 beds)
+Version 1.1 · December 2026 · Worked example: Reliance Jio entering India's small-hospital software market (hospitals with fewer than 100 beds)
+
+Version 1.1 adds 14 data charts drawn from the financial model and 26 diagrams (process flows, decision trees, mind maps, 2×2 grids and roadmaps). Section 1.4 explains which visual to use for which job; Section 13 lists them all.
 
 ---
 
@@ -16,7 +18,7 @@ The method rests on three ideas:
 2. **One model, one set of numbers.** Every figure in the deck and the backup document comes from a single financial model (`model/gtm_model.py`). When an input changes, rerun the model and update every place the number appears.
 3. **Make choices and show the trade-offs.** A strategy is a set of choices: one beachhead segment, one pricing metric, one lead channel. For each, name the option you rejected and why.
 
-The manual has five working parts:
+The manual has six working parts:
 
 | Part | What it gives you | Where |
 |---|---|---|
@@ -25,6 +27,35 @@ The manual has five working parts:
 | Backup document blueprint | All 12 sections: purpose, required tables, methods, worked example, pitfalls | Section 4 |
 | Executive deck blueprint | The 15-slide storyline and how it maps to the backup document | Section 5 |
 | Formulas, dependency map, checklist, lessons learned | The tools that keep the numbers right and consistent | Sections 6–9 |
+| Visual toolkit | Which chart or diagram to use for which job, with 14 charts and 26 diagrams from the Jio case | Sections 1.4, 4 and 13 |
+
+The map below shows how the parts fit together.
+
+<!-- diagram: d01_manual_map -->
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0f4a96", "primaryTextColor": "#ffffff", "cScale0": "#0f4a96", "cScaleLabel0": "#ffffff", "cScale1": "#257de0", "cScaleLabel1": "#ffffff", "cScale2": "#84b9f3", "cScaleLabel2": "#191919", "cScale3": "#1b64be", "cScaleLabel3": "#ffffff", "cScale4": "#c9dcf5", "cScaleLabel4": "#191919", "cScale5": "#5a9be8", "cScaleLabel5": "#191919", "cScale6": "#0f4a96", "cScaleLabel6": "#ffffff", "cScale7": "#257de0", "cScaleLabel7": "#ffffff", "cScale8": "#84b9f3", "cScaleLabel8": "#191919", "cScale9": "#1b64be", "cScaleLabel9": "#ffffff", "cScale10": "#c9dcf5", "cScaleLabel10": "#191919", "cScale11": "#5a9be8", "cScaleLabel11": "#191919"}}}%%
+mindmap
+  root((GTM study))
+    Principles
+      15 rules behind every choice
+    Workflow
+      10 steps from brief to delivery
+    Financial model
+      One source for every number
+      Charts drawn from the model
+    Backup document
+      12 sections
+      Assumptions register
+    Executive deck
+      15 slides with action titles
+    Controls
+      Formula sheet
+      Dependency map
+      Quality checklist
+```
+<!-- /diagram -->
+
+*Diagram 1. The parts of a GTM study, and where this manual covers each one.*
 
 Files in this repository:
 
@@ -34,8 +65,13 @@ Files in this repository:
 | `TEMPLATES.md` | Blank tables for every section of the backup document |
 | `PROMPT_TEMPLATE.md` | A reusable prompt to brief an AI research tool, plus follow-up prompts for checking the work |
 | `model/gtm_model.py` | The financial model: sizing, customer ROI, five-year projection, unit economics, scenarios, sensitivity |
+| `model/make_charts.py` | Draws the 14 data charts in `assets/charts/` from the model, so every chart matches the numbers |
+| `assets/diagrams/` | The 26 diagrams as editable Mermaid text (`.mmd`), with PNG copies for slides and Word |
+| `tools/sync_diagrams.py` | Copies each `.mmd` file into this manual and, if asked, redraws the PNG copies |
 
 **How to read the sources in this manual.** The principles and methods are practitioner guidance: they come from experience, not from a single published source, and are marked as such where it matters. Every factual figure in the worked example (market counts, regulations, prices, company facts) is cited in Section 12. Every figure produced by the model is marked "model output".
+
+**How to read the visuals.** *Figures* are data charts drawn by `model/make_charts.py` from the worked-example model, so their numbers are model outputs. *Diagrams* are process flows, decision trees, mind maps, 2×2 grids and roadmaps written in Mermaid, a text format that GitHub draws as a picture inside Markdown files ([GitHub Docs: Creating diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)). Diagrams show method and logic; any number in a diagram comes from the model or from a source in Section 12. If your viewer shows code instead of a picture, open the PNG copy in `assets/diagrams/`.
 
 ---
 
@@ -53,6 +89,7 @@ Files in this repository:
 10. [Assumptions behind this manual](#10-assumptions-behind-this-manual)
 11. [Worked example at a glance](#11-worked-example-at-a-glance)
 12. [Sources](#12-sources)
+13. [List of figures and diagrams](#13-list-of-figures-and-diagrams)
 
 ---
 
@@ -62,10 +99,10 @@ Files in this repository:
 
 Use this manual for any study that must recommend how a company should enter, scale and win in a market, and that a leadership team will fund or reject. Typical uses:
 
+- A case-study round in a strategy, product or GTM interview.
 - A market-entry or new-segment business case inside a company.
 - A product launch plan that needs pricing, channels and a five-year financial view.
 - An investment memo for a new line of business.
-- A case-study round in a strategy, product or GTM interview.
 
 It is built for business-to-business (B2B) markets with many small customers, such as clinics, shops, schools, transport operators or small manufacturers. Section 10 explains how to adapt it for enterprise sales, consumer markets and heavily regulated products.
 
@@ -76,17 +113,130 @@ It is built for business-to-business (B2B) markets with many small customers, su
 | Executive deck | States the recommendation and the decision asked for; presentable in about 20 minutes | 12–15 slides |
 | Backup document | Holds every assumption, calculation and source so the deck can be tested | 8–12 pages target (the Jio document grew to about 25 pages; see Section 9) |
 | Financial model | The single source of every number | One script or spreadsheet |
+| Charts and diagrams | Carry the key numbers and the logic, on slides and in the document | One or two per document section (Section 1.4) |
 | Cover email | Shares the files, states limits on the data and asks for a meeting | 150–250 words |
 
 ### 1.3 The order of work
 
 Research first, then the model, then the storyline, then the deck and the backup document, then verification. Do not open a slide template before you have the numbers: a polished layout with thin content is the most common failure in case studies (practitioner guidance; no single source).
 
+<!-- diagram: d02_order_of_work -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  R["Research<br/>sourced, dated facts"] --> M["Model<br/>every number"]
+  M --> S["Storyline<br/>titles only"]
+  S --> D["Executive deck"]
+  S --> B["Backup document"]
+  D --> V{{"Verify"}}
+  B --> V
+  V -- passes --> X["Deliver<br/>links + Word + PDF"]
+  V -- fails --> M
+  X -. an input changes .-> M
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class M key
+  class R,S,D,B,X,V soft
+```
+<!-- /diagram -->
+
+*Diagram 2. The order of work. The model sits at the centre: a failed check or a changed input sends you back to it, never straight to the slides.*
+
+### 1.4 Visual toolkit: which chart or diagram for which job
+
+A GTM study persuades with a few numbers and a few structures. Choose each visual for the job it does, not for how it looks. The rules below are practitioner guidance; the chart rules follow a standard data-visualisation method (one axis per chart, colours in a fixed order, labels on the data, titles that state the finding).
+
+**Data charts.** Draw them from the model with `model/make_charts.py`; never draw them by hand.
+
+| Job | Chart | Why this form | Example |
+|---|---|---|---|
+| Show where several estimates land, and the range you use | Dots over a shaded range | Shows agreement and spread at once; a single bar would hide the uncertainty | Figure 1 |
+| Compare counts across ordered size bands | Horizontal bars; out-of-scope band in grey | Lengths are easy to compare; grey marks "not a target" without a new colour | Figure 2 |
+| Show TAM, SAM and SOM | Three bars on one axis | Nested circles mislead because readers judge area poorly; bars on one scale do not | Figure 3 |
+| Choose a beachhead | Bubble chart: count × wallet, bubble area = serviceable market | Shows the trade-off between many small customers and fewer large ones | Figure 4 |
+| Build up a customer value case | Waterfall | Each benefit adds visibly; the cost and the net gain close the story | Figure 5 |
+| Position price against the market | Price lines over a shaded market range | Shows where each tier sits at every customer size | Figure 6 |
+| Test unit economics by channel | Paired bars with the guardrail drawn, one panel per measure | Launch year vs steady state, each against its threshold | Figure 7 |
+| Show a mix shifting over time | 100% stacked bars | Shares add to 100% each year | Figure 8 |
+| Check capacity | Bars, with the formula in the subtitle | One number a year; the driver is visible | Figure 9 |
+| Compare scenarios over time | Lines named at their ends | No legend to decode | Figure 10 |
+| Show revenue and profit | Two panels, each with its own axis | One chart with two y-axes invents correlations; losses in red and profits in blue, with the sign printed | Figure 11 |
+| Show the funding need | Cumulative cash line with the low point marked | The low point is the peak funding | Figure 12 |
+| Show cost structure | Stacked bars with totals | Shows which cost line grows | Figure 13 |
+| Rank what moves the result | Tornado chart, widest bar on top | Tells the pilot what to test first | Figure 14 |
+
+**Diagrams ("smart art").** Write them as Mermaid text in `assets/diagrams/`, then run `python tools/sync_diagrams.py` to copy them into the manual.
+
+| Job | Diagram | Mermaid type | Examples |
+|---|---|---|---|
+| Show the parts of a whole | Mind map | `mindmap` | Diagrams 1, 3, 12 |
+| Show a process | Process flow, in rows of at most five steps | `flowchart` | Diagrams 2, 4, 17, 18, 24, 25 |
+| Show a ranking or hierarchy | Stacked levels | `flowchart TB` | Diagram 5 |
+| Show how a document or argument is built | Grouped blocks | `flowchart LR` with `subgraph` | Diagrams 6, 22 |
+| Show how parts feed a result | Driver tree | `flowchart` with groups | Diagrams 8, 13, 15, 23 |
+| Show a rule for choosing | Decision tree | `flowchart TD` with decision shapes | Diagrams 7, 10, 14 |
+| Show cause and effect across steps | Three-column chain | `flowchart LR` with `subgraph` | Diagram 9 |
+| Show positions on two criteria | 2×2 grid | `quadrantChart` | Diagrams 11, 21 |
+| Show who does what | Role and channel map | `flowchart LR` | Diagram 16 |
+| Show phases on a calendar | Roadmap | `gantt` | Diagram 19 |
+| Show gates and release conditions | Gated flow | `flowchart TB` | Diagram 20 |
+| Show how a piece of work evolved | Grouped timeline | `flowchart LR` with `subgraph` | Diagram 26 |
+
+**Rules for every visual** (practitioner guidance):
+
+1. **The title states the finding** as a sentence ("Every channel clears the guardrails by FY30"); the subtitle states the measure, the unit and the source.
+2. **One message, one axis.** Two measures on different scales go in two panels, never on one chart with two y-axes.
+3. **Colour by job.** One blue for a single series; blue, orange, aqua and yellow, in that order, for categories; grey for out of scope; red and blue only for loss and gain, with the sign printed so colour never carries meaning alone.
+4. **Label the data directly.** Use a legend only when labels would collide. Do not print a number on every point.
+5. **Say where each number comes from.** Mark model outputs as such; label judgement-based positions (for example, a 2×2 grid) "illustrative".
+6. **Draw charts from the model.** When an input changes, rerun `python model/make_charts.py` and every chart updates.
+7. **Keep diagrams small and as text.** About 12 boxes at most and five per row; text files can be edited, reviewed and versioned like code.
+8. **Every visual earns its place.** If a sentence says it as well, drop the visual.
+
+**How the files are produced.**
+
+```bash
+pip install matplotlib
+python model/make_charts.py              # redraws assets/charts/*.png from the model
+python tools/sync_diagrams.py            # copies assets/diagrams/*.mmd into this manual
+python tools/sync_diagrams.py --render   # also redraws the diagram PNGs (needs Node.js and mermaid-cli)
+```
+
 ---
 
 ## 2. The 15 GTM principles
 
 Each principle has the same layout: what it means, why it matters, how to apply it, how it was applied in the Jio case, and a check you can run on your own work. These principles are practitioner guidance (no single source). Where a principle relies on a fact, the fact is cited.
+
+<!-- diagram: d03_principles_map -->
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0f4a96", "primaryTextColor": "#ffffff", "cScale0": "#0f4a96", "cScaleLabel0": "#ffffff", "cScale1": "#257de0", "cScaleLabel1": "#ffffff", "cScale2": "#84b9f3", "cScaleLabel2": "#191919", "cScale3": "#1b64be", "cScaleLabel3": "#ffffff", "cScale4": "#c9dcf5", "cScaleLabel4": "#191919", "cScale5": "#5a9be8", "cScaleLabel5": "#191919", "cScale6": "#0f4a96", "cScaleLabel6": "#ffffff", "cScale7": "#257de0", "cScaleLabel7": "#ffffff", "cScale8": "#84b9f3", "cScaleLabel8": "#191919", "cScale9": "#1b64be", "cScaleLabel9": "#ffffff", "cScale10": "#c9dcf5", "cScaleLabel10": "#191919", "cScale11": "#5a9be8", "cScaleLabel11": "#191919"}}}%%
+mindmap
+  root((15 GTM principles))
+    Story and choices
+      1 Answer first
+      2 Make choices, name what you rejected
+      11 Explain why now
+    Customer and market
+      3 Test the right to win
+      4 Sell the customer's economics
+      5 One beachhead first
+      9 Triangulate big numbers
+    Business model
+      7 Unit economics before the P&L
+      8 Price on the value metric
+    Distribution and delivery
+      6 Distribution is the strategy
+      12 Implementation is part of GTM
+      13 Release funding in stages
+    Rigour
+      10 Separate facts, estimates, assumptions
+      14 Stress-test the plan
+      15 One model, reconciled everywhere
+```
+<!-- /diagram -->
+
+*Diagram 3. The 15 principles grouped by the question they answer. The grouping is this manual's framing (practitioner guidance).*
 
 ### Principle 1: Answer first
 
@@ -325,13 +475,43 @@ Each principle has the same layout: what it means, why it matters, how to apply 
 | 0 | Clarify the brief | Answers to up to three questions | Conversation |
 | 1 | Refine the brief into a research-and-build prompt | Prompt | `PROMPT_TEMPLATE.md` |
 | 2 | Research | Sourced facts, logged as you go | Web, official sources |
-| 3 | Build the model | All numbers | `model/gtm_model.py` |
+| 3 | Build the model | All numbers and charts | `model/gtm_model.py`, `model/make_charts.py` |
 | 4 | Write the storyline | Titles only | Text editor |
 | 5 | Build the deck | 12–15 slides | Slides tool |
 | 6 | Build the backup document | 12 sections | Document tool |
 | 7 | Verify | Checklist passed | Section 8 |
 | 8 | Deliver | Link plus Word and PDF copies, cover email | Email |
 | 9 | Iterate | Updated model, deck and document | Section 7 |
+
+<!-- diagram: d04_workflow -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph F["Frame"]
+    direction TB
+    S0["0 · Clarify the brief<br/>up to 3 questions"] --> S1["1 · Refine the brief<br/>into a prompt"]
+  end
+  subgraph E["Build the evidence"]
+    direction TB
+    S2["2 · Research<br/>log source and date"] --> S3["3 · Build the model<br/>all numbers"]
+  end
+  subgraph O["Build the outputs"]
+    direction TB
+    S4["4 · Storyline<br/>titles only"] --> S5["5 · Deck"] --> S6["6 · Backup document"]
+  end
+  subgraph C["Control and ship"]
+    direction TB
+    S7{{"7 · Verify<br/>fails: back to step 3"}} --> S8["8 · Deliver"] --> S9["9 · Iterate<br/>input changes: back to step 3"]
+  end
+  F --> E --> O --> C
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class S3 key
+  class S0,S1,S2,S4,S5,S6,S7,S8,S9 soft
+```
+<!-- /diagram -->
+
+*Diagram 4. The workflow in four stages. A failed check (step 7) or a changed input (step 9) sends you back to the model in step 3.*
 
 ### Step 0: Clarify the brief
 
@@ -363,6 +543,31 @@ Turn the original assignment into a structured prompt with: role, context, objec
 4. Credible press: business newspapers, trade journals.
 5. Vendor websites and marketplaces, for prices and product scope only, labelled as such.
 
+<!-- diagram: d05_source_hierarchy -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  L1["1 · Official and regulatory sources<br/>ministries, regulators, scheme dashboards, gazettes"]
+  L2["2 · Industry bodies and consultancy reports"]
+  L3["3 · Company disclosures<br/>annual reports, results, prospectuses"]
+  L4["4 · Credible press and trade journals"]
+  L5["5 · Vendor websites and marketplaces<br/>prices and product scope only, labelled as vendor claims"]
+  L1 --> L2 --> L3 --> L4 --> L5
+  classDef t1 fill:#0f4a96,stroke:#0f4a96,color:#ffffff
+  classDef t2 fill:#1b64be,stroke:#1b64be,color:#ffffff
+  classDef t3 fill:#257de0,stroke:#257de0,color:#ffffff
+  classDef t4 fill:#84b9f3,stroke:#84b9f3,color:#191919
+  classDef t5 fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class L1 t1
+  class L2 t2
+  class L3 t3
+  class L4 t4
+  class L5 t5
+```
+<!-- /diagram -->
+
+*Diagram 5. Source hierarchy. Use the highest level available, and label anything from level 5 as a vendor claim (practitioner guidance).*
+
 **Rules:**
 - **Open the page you cite.** A search snippet can misattribute a figure (see Section 9, lesson 1).
 - Log each fact with its date, source name and link as you go.
@@ -387,7 +592,7 @@ Build the model before the slides. `model/gtm_model.py` covers:
 4. Unit economics by channel.
 5. Scenarios and sensitivity.
 
-Every input goes into the assumptions register. Change inputs in one place only.
+Every input goes into the assumptions register. Change inputs in one place only. Then run `model/make_charts.py`, which draws every chart from the same model run (Section 1.4).
 
 ### Step 4: Write the storyline
 
@@ -419,6 +624,42 @@ When an input changes, rerun the model, then use the dependency map in Section 7
 ## 4. Backup document blueprint, section by section
 
 The backup document has 12 sections. For each section below: **purpose**, **lead sentence pattern**, **required contents**, **method**, **worked example**, **pitfalls** and **done when**. Blank tables for every section are in `TEMPLATES.md`.
+
+Sections 2–11 also have a **Visuals** entry: the chart or diagram that best carries that section, shown with the Jio version.
+
+<!-- diagram: d06_document_architecture -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  MODEL[("Financial model<br/>gtm_model.py")]
+  subgraph A["Foundations"]
+    direction TB
+    s1["1 Purpose and conventions"] --- s2["2 Assumptions register"]
+  end
+  subgraph B["Where to play"]
+    direction TB
+    s3["3 Market sizing"] --- s4["4 Adoption forces"] --- s5["5 Competition and<br/>right to win"]
+  end
+  subgraph C["How to win"]
+    direction TB
+    s6["6 Pains and value case"] --- s7["7 Pricing and packaging"] --- s8["8 Unit economics"] --- s9["9 GTM, onboarding,<br/>implementation"]
+  end
+  subgraph D["Is it worth it"]
+    direction TB
+    s10["10 Projections, scenarios,<br/>sensitivity"] --- s11["11 Risks and mitigations"]
+  end
+  SRC["12 Sources<br/>back every fact"]
+  MODEL ==> A
+  A --> B --> C --> D
+  SRC -.-> D
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class MODEL,SRC key
+  class s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11 soft
+```
+<!-- /diagram -->
+
+*Diagram 6. How the 12 sections build the argument: foundations, where to play, how to win, and whether it is worth it. The model feeds the numbers; Section 12 backs every fact.*
 
 ### Document header
 
@@ -458,6 +699,33 @@ The backup document has 12 sections. For each section below: **purpose**, **lead
 - "Share of private hospitals with fewer than 100 beds: 91%; NIPFP WP 254: 857 of 10,012 ROHINI hospitals have more than 100 beds; Medium."
 - "Billing leakage recovered: 1% of revenue; vendors cite 3–8% leakage with disconnected billing, of which we assume about a third is recovered; Low."
 - "Fixed costs: product and engineering ₹17.5–27.5 crore, G&A and partner programme ₹5–9 crore; top-down, implying about 35 rising to 50 staff; Low."
+
+**Visuals.** Rate every row with one rule (Diagram 7) and show the register as a table, not a chart. In the Jio case, 14 of the 30 rows were Low and 16 Medium; none was High, because no input was stated directly by an official source. A count of Low rows in the lead sentence does more than a chart would.
+
+<!-- diagram: d07_confidence_rating -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TD
+  A["Model input"] --> Q1{{"Stated directly by an<br/>official or primary source?"}}
+  Q1 -- yes --> H["High"]
+  Q1 -- no --> Q2{{"Derived from sources, or a<br/>benchmark with a clear build-up?"}}
+  Q2 -- yes --> M["Medium"]
+  Q2 -- no --> L["Low<br/>judgement or weak source"]
+  H --> U1["Use as stated;<br/>cite with date"]
+  M --> U2["Show the build-up;<br/>vary it in scenarios"]
+  L --> U3["Link to a pilot test<br/>and a sensitivity row"]
+  classDef hi fill:#0f4a96,stroke:#0f4a96,color:#ffffff
+  classDef md fill:#84b9f3,stroke:#84b9f3,color:#191919
+  classDef lo fill:#fdecec,stroke:#ec4647,color:#191919
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class H hi
+  class M md
+  class L lo
+  class A,U1,U2,U3,Q1,Q2 soft
+```
+<!-- /diagram -->
+
+*Diagram 7. How to rate an assumption, and what each rating obliges you to do (rating rules from the method above).*
 
 **Pitfalls.**
 - Leaving model inputs out of the register (the Jio sizing wallets and the fixed-cost build-up were missing or thin at first).
@@ -501,6 +769,53 @@ The backup document has 12 sections. For each section below: **purpose**, **lead
 
 Segments: insured nursing homes 11,110 (beachhead); cash-led nursing homes 13,580; established 50–100 bed hospitals 4,950; micro under 10 beds 5,360 (not a target); small chains about 1,780 sites (overlapping). Software wallet for the beachhead: ₹2.4 lakh a year, equal to the Growth tier for 27 beds less a 10% discount, and inside the market range. TAM ₹1,408 crore today (₹903 crore software + ₹505 crore adjacent), ₹1,797 crore in FY32; SAM ₹859 crore today, ₹1,096 crore in FY32; SOM ₹248 crore in FY32 (model output; inputs cited in Section 12).
 
+**Visuals.** A driver flow for the logic (Diagram 8), then four charts: the triangulation (Figure 1), the size bands (Figure 2), TAM / SAM / SOM (Figure 3) and the segment map that supports the beachhead (Figure 4).
+
+<!-- diagram: d08_sizing_logic -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph T["1 · Triangulate the count"]
+    direction LR
+    A["Method A<br/>providers × share in scope<br/>39,764"]
+    B["Method B<br/>capacity × share ÷ average size<br/>25,259"]
+    F["Floor check<br/>PM-JAY private hospitals<br/>14,194 at least"]
+    A ~~~ B ~~~ F
+  end
+  subgraph S["2 · Fix the base and segment it"]
+    direction LR
+    R["Range<br/>25,000–40,000"] --> BC["Base case<br/>35,000"] --> SB["Size bands<br/>core market 29,644"] --> SG["Segments S1–S4<br/>count × wallet"]
+  end
+  subgraph V["3 · Value it, FY32"]
+    direction LR
+    TAM["TAM<br/>₹1,797 cr"] --> SAM["SAM<br/>₹1,096 cr"] --> SOM["SOM<br/>₹248 cr, built bottom-up"]
+  end
+  T --> S --> V
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class BC,SOM key
+  class A,B,F,R,SB,SG,TAM,SAM soft
+```
+<!-- /diagram -->
+
+*Diagram 8. From two counting methods to TAM, SAM and SOM, with the Jio figures (model output).*
+
+![Dot chart of three market-size estimates against the range used](assets/charts/01_market_triangulation.png)
+
+*Figure 1. Method A, Method B and the floor check bracket the base case of 35,000 hospitals (model output; inputs from NIPFP, Institut Montaigne and the PIB fact check, Section 12).*
+
+![Bar chart of hospitals by bed-size band](assets/charts/02_size_bands.png)
+
+*Figure 2. Hospitals by bed band, base case. Hospitals under 10 beds are grey because they are not a target (model output from NIPFP bed-size shares).*
+
+![Bar chart of TAM, SAM and SOM in FY32](assets/charts/03_tam_sam_som.png)
+
+*Figure 3. TAM, SAM and SOM in FY32 on one axis. SOM is the plan's revenue, built bottom-up, not a share assumed top-down (model output).*
+
+![Bubble chart of segments by count and software wallet](assets/charts/04_segment_map.png)
+
+*Figure 4. Segments by number of hospitals and software wallet; bubble area is today's serviceable market. Insured and cash-led nursing homes are similar in count; the insured group has the higher wallet, and its claims pain (Section 6) makes it the beachhead (model output; wallets are Low-confidence assumptions).*
+
 **Pitfalls.**
 - Circular sizing: valuing the software wallet with your own price list alone. Always add an independent market check.
 - Adjacent wallets with no build-up.
@@ -524,6 +839,43 @@ Segments: insured nursing homes 11,110 (beachhead); cash-led nursing homes 13,58
 
 **Worked example.** IRDAI's 1-hour cashless and 3-hour discharge rule; the National Health Claims Exchange; the GI Council common empanelment (about 1,000 hospitals joined, 6,000+ registered by December 2025, NABH entry level as minimum); PM-JAY volumes; ABDM registries (4.17 lakh facilities on the registry, July 2025); the Digital Health Incentive Scheme (treated as upside until its current terms are confirmed); the ₹299 outpatient app. In FY25 insurers settled 3.26 crore health claims worth about ₹94,248 crore, with cashless at 66% of claim value (sources in Section 12).
 
+**Visuals.** A three-column chain (Diagram 9): force → what the customer must now do → what the product must have. It turns a list of regulations into product requirements and sales hooks. On the deck, use four fact cards.
+
+<!-- diagram: d09_adoption_forces -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph F["Force"]
+    f1["IRDAI: 1-hour cashless,<br/>3-hour discharge"]
+    f2["NHCX: one claims gateway,<br/>standard format"]
+    f3["PM-JAY: online pre-auth<br/>and claims"]
+    f4["ABDM: facility registry,<br/>ABHA-linked records"]
+  end
+  subgraph D["What the hospital must now do"]
+    d1["Complete digital files at<br/>admission and discharge"]
+    d2["Send claims in the<br/>standard digital format"]
+    d3["Work in NHA's online system<br/>and package rates"]
+    d4["List on the registry; use<br/>certified software"]
+  end
+  subgraph P["What the product must have"]
+    p1["Insurance desk with<br/>pre-auth checklists"]
+    p2["Ready NHCX connector"]
+    p3["PM-JAY package masters<br/>and claim checks"]
+    p4["ABDM-certified records"]
+  end
+  f1 --> d1 --> p1
+  f2 --> d2 --> p2
+  f3 --> d3 --> p3
+  f4 --> d4 --> p4
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  class f1,f2,f3,f4,d1,d2,d3,d4 soft
+  class p1,p2,p3,p4 key
+```
+<!-- /diagram -->
+
+*Diagram 9. Payer and regulator forces turned into product requirements (Jio example; each force is cited in Section 12).*
+
 **Pitfalls.**
 - Attributing a statistic to the wrong programme. The Jio study first linked "about 1,000 joined, 6,000+ registered" to the claims exchange; the source tied it to the common empanelment.
 - Counting incentive schemes in the base case.
@@ -546,6 +898,55 @@ Segments: insured nursing homes 11,110 (beachhead); cash-led nursing homes 13,58
 - Count competitors where possible (for example, the number of products listed on a marketplace) to show fragmentation.
 
 **Worked example.** About 180 cloud hospital-management products listed on one marketplace; local vendors at ₹1,500–7,000 a month; Insta by Practo at 1,250+ centres in 22+ countries, listed at about US$25 per user a month; legacy on-premise suites at ₹15–40 lakh one-time; the ₹299 government outpatient app. KareXpert, with a Reliance investment and 520+ hospitals, was treated as the likely product partner rather than a rival (sources in Section 12).
+
+**Visuals.** A decision tree to test each asset and gap (Diagram 10), and a 2×2 positioning grid (Diagram 11). Label the grid "illustrative" unless the positions come from measured data.
+
+<!-- diagram: d10_right_to_win -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TD
+  A["A company asset<br/>e.g. network reach, brand, an investee product"] --> Q1{{"Does the customer value it?"}}
+  Q1 -- no --> X["Not relevant<br/>leave it out of the pitch"]
+  Q1 -- yes --> Q2{{"Does it lower the customer's cost<br/>or raise value vs alternatives?"}}
+  Q2 -- no --> T["Table stakes<br/>needed, not a reason to win"]
+  Q2 -- yes --> Q3{{"Hard for rivals to copy<br/>within about two years?"}}
+  Q3 -- no --> TA["Temporary edge<br/>move fast"]
+  Q3 -- yes --> W["Right to win<br/>lead with it"]
+  G["A capability gap<br/>e.g. sector sales skills"] --> Q4{{"Core to winning<br/>and slow to build?"}}
+  Q4 -- yes --> P["Partner or buy"]
+  Q4 -- no --> BLD["Build or hire"]
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef neutral fill:#f5f5f5,stroke:#c2c2c2,color:#191919
+  class W key
+  class A,G,T,TA,P,BLD,Q1,Q2,Q3,Q4 soft
+  class X neutral
+```
+<!-- /diagram -->
+
+*Diagram 10. Testing the right to win: which assets are real advantages, and which gaps to fill by partnering, buying or building (practitioner guidance).*
+
+<!-- diagram: d11_positioning_quadrant -->
+```mermaid
+%%{init: {"themeVariables": {"quadrant1Fill": "#dbe8fa", "quadrant2Fill": "#eef3fb", "quadrant3Fill": "#f7f9fc", "quadrant4Fill": "#eef3fb", "quadrant1TextFill": "#191919", "quadrant2TextFill": "#191919", "quadrant3TextFill": "#191919", "quadrant4TextFill": "#191919", "quadrantPointFill": "#257de0", "quadrantPointTextFill": "#191919", "quadrantXAxisTextFill": "#666666", "quadrantYAxisTextFill": "#666666", "quadrantTitleFill": "#191919", "quadrantInternalBorderStrokeFill": "#c2c2c2", "quadrantExternalBorderStrokeFill": "#c2c2c2"}}}%%
+quadrantChart
+  title Illustrative positioning, small-hospital software
+  x-axis Little local reach --> Wide local reach and support
+  y-axis Thin insurance workflow --> Deep insurance workflow
+  quadrant-1 Target position
+  quadrant-2 Strong product, narrow reach
+  quadrant-3 Easy to buy, easy to replace
+  quadrant-4 Reach without claims depth
+  Local vendors: [0.40, 0.35]
+  Insta by Practo: [0.22, 0.72]
+  KareXpert: [0.30, 0.86]
+  Legacy on-premise: [0.14, 0.58]
+  e-Sushrut at Clinic: [0.62, 0.10]
+  Jio target: [0.84, 0.80]
+```
+<!-- /diagram -->
+
+*Diagram 11. Illustrative positioning of the alternatives on local reach and depth of insurance workflow. Positions are the author's judgement from the competition table, not measured scores.*
 
 **Pitfalls.** Listing competitors without saying what gap each leaves open; assuming the parent brand is enough.
 
@@ -581,6 +982,73 @@ Segments: insured nursing homes 11,110 (beachhead); cash-led nursing homes 13,58
 
 (Model output; drivers rated Low in the register.)
 
+**Visuals.** A persona mind map for the pains (Diagram 12), a driver tree for the value case (Diagram 13) and a waterfall for the result (Figure 5).
+
+<!-- diagram: d12_persona_pains -->
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0f4a96", "primaryTextColor": "#ffffff", "cScale0": "#0f4a96", "cScaleLabel0": "#ffffff", "cScale1": "#257de0", "cScaleLabel1": "#ffffff", "cScale2": "#84b9f3", "cScaleLabel2": "#191919", "cScale3": "#1b64be", "cScaleLabel3": "#ffffff", "cScale4": "#c9dcf5", "cScaleLabel4": "#191919", "cScale5": "#5a9be8", "cScaleLabel5": "#191919", "cScale6": "#0f4a96", "cScaleLabel6": "#ffffff", "cScale7": "#257de0", "cScaleLabel7": "#ffffff", "cScale8": "#84b9f3", "cScaleLabel8": "#191919", "cScale9": "#1b64be", "cScaleLabel9": "#ffffff", "cScale10": "#c9dcf5", "cScaleLabel10": "#191919", "cScale11": "#5a9be8", "cScaleLabel11": "#191919"}}}%%
+mindmap
+  root((Small hospital))
+    Owner-doctor
+      No daily view of revenue
+      Services go unbilled
+    Billing and insurance desk
+      50+ TPA rate cards
+      Claim deductions
+      Slow pre-authorisation
+    Accountant
+      GST errors
+      Doctor payout disputes
+    Pharmacist
+      Stock-outs and expiry losses
+      Consumables missing from bills
+    Nurses
+      Handwritten charts
+      Ward indents never billed
+    Patients
+      Long discharge waits
+      Disputed bills
+```
+<!-- /diagram -->
+
+*Diagram 12. Who feels which pain in a small hospital (Jio backup document, Section 6; severity to be tested in pilot interviews).*
+
+<!-- diagram: d13_roi_logic -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph DR["Drivers"]
+    direction TB
+    REV["Hospital revenue<br/>beds × occupancy × 365<br/>× revenue per bed-day × uplift"]
+    INS["Insured revenue<br/>revenue × insured share"]
+    STAFF["Staff freed<br/>1.5 FTE × ₹3 lakh"]
+    REV ~~~ INS ~~~ STAFF
+  end
+  subgraph BL["Benefit lines"]
+    direction TB
+    L1["Billing leakage recovered<br/>1.0% of revenue"]
+    L2["Fewer claim deductions<br/>1.5% of insured revenue"]
+    L3["Faster claim cash<br/>15 days × 12% cost of capital"]
+    L4["Staff time"]
+    L5["Pharmacy losses avoided<br/>20% share × 1%"]
+    L1 ~~~ L2 ~~~ L3 ~~~ L4 ~~~ L5
+  end
+  DR --> BL
+  BL --> BEN["Total yearly benefit"]
+  BEN --> ROI{{"Return = benefit ÷ all-in cost<br/>all-in = software + bundle + onboarding ÷ 3<br/>passes if ≥ 2× at half the benefit"}}
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class BEN,ROI key
+  class REV,INS,STAFF,L1,L2,L3,L4,L5 soft
+```
+<!-- /diagram -->
+
+*Diagram 13. How each benefit line is calculated and how the return is tested (Jio inputs; most are Low-confidence assumptions).*
+
+![Waterfall of the 30-bed hospital value case](assets/charts/05_roi_waterfall_30_beds.png)
+
+*Figure 5. The 30-bed value case as a waterfall: five benefit lines, the all-in cost and the net gain (model output).*
+
 **Pitfalls.** Benefits with no driver; ignoring the economic buyer's view; presenting a soft benefit (patient experience) as money.
 
 **Done when.** The return holds above 2× at half the benefit, and every line has a stated driver.
@@ -602,6 +1070,38 @@ Segments: insured nursing homes 11,110 (beachhead); cash-led nursing homes 13,58
 
 **Worked example.** Essential ₹500, Growth ₹850, Advanced ₹1,250 per bed a month; onboarding ₹25,000–50,000; minimum 10 beds; 10% off for annual prepay; price fixed for 3 years; connectivity bundle ₹2,999 a month; partners earn 20% of year-1 fees with clawback if the customer leaves within 6 months.
 
+**Visuals.** A decision tree for the pricing metric (Diagram 14) and a price-against-market chart (Figure 6).
+
+<!-- diagram: d14_pricing_metric -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TD
+  Q{{"What grows when the customer gets more value?"}}
+  Q -- "capacity: beds, rooms, seats" --> U["Price per unit of capacity<br/>predictable; scales with size"]
+  Q -- users --> US["Price per user<br/>risk: penalises adding staff"]
+  Q -- transactions --> TX["Price per transaction<br/>risk: unpredictable bills"]
+  Q -- "no clear driver" --> FL["Flat tiers by size band"]
+  U --> C1{{"Typical bill inside the independent market range,<br/>and at most one-third of the customer's yearly benefit?"}}
+  US --> C1
+  TX --> C1
+  FL --> C1
+  C1 -- yes --> T["Set 3 tiers; put the key value<br/>module in the middle tier"]
+  C1 -- no --> RE["Re-price or re-package,<br/>then test again"]
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef warn fill:#fdecec,stroke:#ec4647,color:#191919
+  class U,T key
+  class FL,Q,C1 soft
+  class US,TX,RE warn
+```
+<!-- /diagram -->
+
+*Diagram 14. Choosing the pricing metric, then testing the typical bill against the market and the customer's benefit (practitioner guidance).*
+
+![Line chart of annual price by hospital size for three tiers against the market range](assets/charts/06_pricing_vs_market.png)
+
+*Figure 6. Annual list price by hospital size for the three tiers, against the market range for cloud hospital software (OneCity, 2026). The dot is a 30-bed hospital on the Growth tier (model output).*
+
 **Pitfalls.** Per-user pricing in markets where adding staff is the goal; tiers that put the key value module in the top tier only.
 
 **Done when.** The typical bill sits inside the market range and below one-third of the customer's yearly benefit.
@@ -620,6 +1120,55 @@ Segments: insured nursing homes 11,110 (beachhead); cash-led nursing homes 13,58
 **Method.** See Section 6 formulas. Net implementation cost = implementation cost − onboarding fee collected.
 
 **Worked example.** FY28 payback 9.9 months, LTV:CAC 5.0×; FY30 payback about 6.3 months, LTV:CAC 8.8×; net revenue retention about 95%. Channels in FY30: partners ₹88,600 all-in (6.1 months), ecosystem referrals ₹60,300 (4.2 months), direct ₹1.21 lakh (8.4 months) (model output).
+
+**Visuals.** A driver tree shows how payback and LTV:CAC are built (Diagram 15); paired bars by channel, with the guardrails drawn, show the test (Figure 7).
+
+<!-- diagram: d15_unit_economics_tree -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph IN["Inputs"]
+    direction TB
+    ARPA["ARPA"]
+    GM["Gross margin"]
+    CH["Churn"]
+    CAC["CAC<br/>Σ channel CAC × share"]
+    IMP["Net implementation<br/>cost − onboarding fee"]
+  end
+  subgraph MID["Building blocks"]
+    direction TB
+    MGP["Monthly gross profit<br/>ARPA ÷ 12 × margin"]
+    LTV["5-year LTV<br/>Σ ARPA × margin × share still active"]
+    AIA["All-in acquisition cost<br/>CAC + net implementation"]
+  end
+  subgraph OUT["Tests"]
+    direction TB
+    PB{{"Payback<br/>all-in ÷ monthly gross profit<br/>guardrail ≤ 12 months"}}
+    LC{{"LTV : CAC<br/>LTV ÷ all-in<br/>guardrail ≥ 3×"}}
+  end
+  ARPA --> MGP
+  GM --> MGP
+  ARPA --> LTV
+  GM --> LTV
+  CH --> LTV
+  CAC --> AIA
+  IMP --> AIA
+  MGP --> PB
+  AIA --> PB
+  LTV --> LC
+  AIA --> LC
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class PB,LC key
+  class ARPA,GM,CAC,IMP,MGP,AIA,LTV,CH soft
+```
+<!-- /diagram -->
+
+*Diagram 15. How payback and LTV:CAC are built from five inputs, with the guardrails (formulas in Section 6).*
+
+![Paired bar charts of payback and LTV to CAC by channel](assets/charts/07_unit_economics_by_channel.png)
+
+*Figure 7. Payback and LTV:CAC by channel at launch (FY28) and steady state (FY30), against the guardrails. Direct sales misses the 12-month payback only in FY28 (model output).*
 
 **Pitfalls.** Leaving implementation cost out of CAC; reporting only blended figures; using undiscounted lifetime value with no time limit (cap it at 5 years).
 
@@ -643,6 +1192,85 @@ Segments: insured nursing homes 11,110 (beachhead); cash-led nursing homes 13,58
 **Method.** Implementers needed = new customers a year ÷ go-lives per implementer a year.
 
 **Worked example.** Ideal customer: an owner-run hospital with 10–50 beds, at least 30% of revenue from schemes or insurers, on paper or billing-only software, in a town with Jio coverage. Pilot clusters: Pune–Nashik, Lucknow–Kanpur, Hyderabad–Warangal. Playbook entry point: a free 2-hour claims audit on the last 30 discharges. 14-day go-live with a 3-day parallel run. About 25 go-lives per implementer a year.
+
+**Visuals.** A channel map (Diagram 16), the sales playbook (Diagram 17), the onboarding journey (Diagram 18), the channel mix over time (Figure 8) and the capacity check (Figure 9).
+
+<!-- diagram: d16_channel_model -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  J["Jio<br/>product, cloud, claims and ABDM links,<br/>second- and third-line support, playbook, quality"]
+  P["Certified partners<br/>local IT firms, Marg and Tally resellers,<br/>equipment dealers, NABH consultants"]
+  E["Ecosystem<br/>AHPI, IMA and nursing-home associations,<br/>insurers and TPAs, State Health Agencies"]
+  DS["Jio direct sales<br/>enterprise and SME teams<br/>with a hospital specialist"]
+  IS["Inside sales and digital"]
+  H1["Nursing homes<br/>10–50 beds"]
+  H2["Hospitals 50–100 beds<br/>and chains"]
+  H3["Existing customers"]
+  J --> P -- "sell, implement, first-line help<br/>20% of year-1 fees + fee per go-live" --> H1
+  J --> E -- "trusted introductions,<br/>camps, member pricing" --> H1
+  J --> DS --> H2
+  J --> IS -- "renewals, upgrades" --> H3
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class J key
+  class P,E,DS,IS,H1,H2,H3 soft
+```
+<!-- /diagram -->
+
+*Diagram 16. Who does what in the hybrid channel model, with the partner economics (Jio backup document, Section 9).*
+
+<!-- diagram: d17_sales_playbook -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph W["Win the meeting"]
+    direction LR
+    S1["1 · Lead<br/>partner, association event<br/>or insurer camp"] --> S2["2 · Free 2-hour claims audit<br/>last 30 discharges"] --> S3["3 · Demo on the<br/>hospital's own data"]
+  end
+  subgraph C["Close and prove"]
+    direction LR
+    S4["4 · Proposal<br/>tier, bundle, 14-day go-live"] --> S5["5 · Owner-doctor signs<br/>cycle 4–6 weeks"] --> S6["6 · Value review<br/>at day 45"]
+  end
+  W --> C
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class S2 key
+  class S1,S3,S4,S5,S6 soft
+```
+<!-- /diagram -->
+
+*Diagram 17. The six-step sales playbook. The free claims audit (blue) turns a product demo into a conversation about money.*
+
+<!-- diagram: d18_onboarding_journey -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph G["Go-live in 14 days"]
+    direction LR
+    A["Day 0<br/>contract, KYC,<br/>partner assigned"] --> B["Days 1–3<br/>connectivity, devices<br/>Jio field team"] --> C["Days 3–7<br/>set-up, data migration<br/>partner"] --> D["Days 7–10<br/>role-based training<br/>partner"] --> E["Days 10–14<br/>3-day parallel run,<br/>go-live"]
+  end
+  subgraph AD["Adoption, days 14–90"]
+    direction LR
+    F["Days 14–45<br/>hypercare; target 90%<br/>of bills in the system"] --> H["Day 45<br/>value review<br/>with the owner"] --> I["Day 90<br/>upgrade review<br/>inside sales"]
+  end
+  G --> AD
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class E,H key
+  class A,B,C,D,F,I soft
+```
+<!-- /diagram -->
+
+*Diagram 18. Onboarding: go-live in 14 days, then adoption to day 90, with an owner for each step.*
+
+![Stacked bar chart of new hospitals by channel and year](assets/charts/08_channel_mix.png)
+
+*Figure 8. Share of new hospitals by channel. Certified partners rise from 45% to 60% (model input).*
+
+![Bar chart of implementers needed by year](assets/charts/09_implementation_capacity.png)
+
+*Figure 9. Implementers needed each year at 25 go-lives per implementer: about 100 at full pace, spread across about 120 partner firms (model output).*
 
 **Pitfalls.** Channels with no economics; no capacity maths; an onboarding plan with no owners.
 
@@ -677,6 +1305,74 @@ Segments: insured nursing homes 11,110 (beachhead); cash-led nursing homes 13,58
 
 Scenarios in FY32: conservative 4,300 hospitals and ₹10 crore EBITDA (peak funding ₹123 crore); base 7,755 and ₹83 crore (₹90 crore); aggressive 11,294 and ₹156 crore (₹75 crore). Funding gates: ₹25 / ₹35 / ₹30 crore.
 
+**Visuals.** Five charts and two diagrams: hospitals by scenario (Figure 10), revenue and EBITDA in separate panels (Figure 11), cumulative cash with the funding peak (Figure 12), the cost mix (Figure 13), the tornado (Figure 14), the roadmap (Diagram 19) and the funding gates (Diagram 20).
+
+![Line chart of hospitals live by scenario](assets/charts/10_hospitals_by_scenario.png)
+
+*Figure 10. Hospitals live at year end in three scenarios (model output).*
+
+![Two bar charts: revenue and EBITDA by year](assets/charts/11_revenue_and_ebitda.png)
+
+*Figure 11. Revenue and EBITDA in two panels, each with its own axis; never on one chart with two y-axes (model output).*
+
+![Line chart of cumulative cash by scenario](assets/charts/12_cumulative_cash.png)
+
+*Figure 12. Cumulative cash, including ₹8 crore of pre-launch spend. The low point, ₹90 crore in FY30, is the peak funding and equals the three tranches (model output).*
+
+![Stacked bar chart of operating costs by line](assets/charts/13_operating_cost_mix.png)
+
+*Figure 13. Operating costs by line, with fixed costs (product and engineering; G&A and partner programme) after halving (model output).*
+
+![Tornado chart of FY32 EBITDA sensitivity](assets/charts/14_sensitivity_tornado.png)
+
+*Figure 14. FY32 EBITDA when one driver moves, sorted by swing. Volume and price matter most, so the pilot should test them first (model output).*
+
+<!-- diagram: d19_roadmap_gantt -->
+```mermaid
+%%{init: {"gantt": {"leftPadding": 90, "fontSize": 13, "sectionFontSize": 13, "barHeight": 26}, "themeVariables": {"taskBkgColor": "#257de0", "taskBorderColor": "#1b64be", "taskTextColor": "#ffffff", "taskTextLightColor": "#ffffff", "taskTextOutsideColor": "#191919", "taskTextDarkColor": "#191919", "sectionBkgColor": "#f7f9fc", "altSectionBkgColor": "#ffffff", "sectionBkgColor2": "#eef3fb", "gridColor": "#e7e7e7", "titleColor": "#191919"}}}%%
+gantt
+  title Funding released gate by gate
+  dateFormat YYYY-MM-DD
+  axisFormat %b %Y
+  tickInterval 6month
+  todayMarker off
+  section Pilot
+  ₹25 cr, 150 hospitals :g1, 2026-12-01, 2027-09-30
+  Gate 1 review :milestone, m1, 2027-09-30, 0d
+  section Scale
+  ₹35 cr, 1,200 hospitals :g2, 2027-10-01, 2028-09-30
+  Gate 2 review :milestone, m2, 2028-09-30, 0d
+  section National
+  ₹30 cr, 3,800 hospitals :g3, 2028-10-01, 2030-03-31
+  section Result
+  EBITDA positive, FY31 :e1, 2030-04-01, 2031-03-31
+```
+<!-- /diagram -->
+
+*Diagram 19. Roadmap with funding released gate by gate (Jio backup document, Section 10).*
+
+<!-- diagram: d20_funding_gates -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  G1["Gate 1 · Pilot · ₹25 cr<br/>Dec 2026 – Sep 2027"] --> C1("Release test<br/>median go-live ≤ 21 days<br/>3-month retention ≥ 95%<br/>NPS ≥ 40, CAC ≤ ₹1.2 lakh")
+  C1 -- met --> G2["Gate 2 · Scale · ₹35 cr<br/>Oct 2027 – Sep 2028"]
+  G2 --> C2("Release test<br/>partners bring ≥ 50% of new<br/>payback ≤ 12 months<br/>churn ≤ 12%, gross margin ≥ 55%")
+  C2 -- met --> G3["Gate 3 · National · ₹30 cr<br/>Oct 2028 – Mar 2030"]
+  G3 --> R["Base case: EBITDA positive in FY31,<br/>cumulative cash positive in FY32"]
+  C1 -- missed --> FIX["Fix the offer or stop,<br/>before more money is released"]
+  C2 -- missed --> FIX
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef warn fill:#fdecec,stroke:#ec4647,color:#191919
+  class G1,G2,G3 key
+  class C1,C2,R soft
+  class FIX warn
+```
+<!-- /diagram -->
+
+*Diagram 20. The release tests between gates. A missed test stops new money until the offer is fixed.*
+
 **Pitfalls.**
 - Fixed costs as a one-line guess with no team build-up.
 - Sensitivity that omits fixed costs.
@@ -693,7 +1389,33 @@ Scenarios in FY32: conservative 4,300 hospitals and ₹10 crore EBITDA (peak fun
 
 **Required contents.** A risk table: Risk · Likelihood · Impact · Early warning · Mitigation. Cover demand and willingness to pay, delivery capacity, retention, partner dependence, data and compliance, payer or regulatory change, and any new risk a revision creates.
 
-**Worked example.** Seven risks, including the one added when fixed costs were halved: "the halved fixed-cost base leaves product and partner teams too thin", with early warnings (integration releases slip, partner backlog, ageing support tickets) and mitigations (roadmap service levels from the product partner, shared-services agreements).
+**Worked example.** Eight risks, including the one added when fixed costs were halved: "the halved fixed-cost base leaves product and partner teams too thin", with early warnings (integration releases slip, partner backlog, ageing support tickets) and mitigations (roadmap service levels from the product partner, shared-services agreements).
+
+**Visuals.** A likelihood-and-impact grid (Diagram 21). Plot the ratings from the risk table; do not invent precision.
+
+<!-- diagram: d21_risk_matrix -->
+```mermaid
+%%{init: {"themeVariables": {"quadrant1Fill": "#dbe8fa", "quadrant2Fill": "#eef3fb", "quadrant3Fill": "#f7f9fc", "quadrant4Fill": "#eef3fb", "quadrant1TextFill": "#191919", "quadrant2TextFill": "#191919", "quadrant3TextFill": "#191919", "quadrant4TextFill": "#191919", "quadrantPointFill": "#257de0", "quadrantPointTextFill": "#191919", "quadrantXAxisTextFill": "#666666", "quadrantYAxisTextFill": "#666666", "quadrantTitleFill": "#191919", "quadrantInternalBorderStrokeFill": "#c2c2c2", "quadrantExternalBorderStrokeFill": "#c2c2c2"}}}%%
+quadrantChart
+  title Risks by likelihood and impact
+  x-axis Low likelihood --> High likelihood
+  y-axis Low impact --> High impact
+  quadrant-1 Test in pilot first
+  quadrant-2 Mitigate by design
+  quadrant-3 Monitor
+  quadrant-4 Prepare a response
+  Price resistance: [0.85, 0.85]
+  Implementation capacity: [0.58, 0.94]
+  Usage fades: [0.68, 0.74]
+  Partner dependence: [0.34, 0.86]
+  Thin fixed costs: [0.42, 0.66]
+  Data trust: [0.14, 0.76]
+  Payer friction: [0.55, 0.45]
+  Policy changes: [0.55, 0.16]
+```
+<!-- /diagram -->
+
+*Diagram 21. The eight Jio risks by likelihood and impact. Ratings come from the backup document's risk table; positions within a rating band are spread out for legibility only.*
 
 **Pitfalls.** Generic risks with no early-warning signal; mitigations that are not actions.
 
@@ -715,6 +1437,35 @@ Scenarios in FY32: conservative 4,300 hospitals and ₹10 crore EBITDA (peak fun
 
 **Format.** 12–15 slides, 16:9, presentable in about 20 minutes. Action titles. One idea per slide. A source line on every slide with facts. Dark cover and closing slide, light content slides, one accent-coloured "why now" slide.
 
+<!-- diagram: d22_deck_storyline -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph A1["Answer"]
+    s1["1 Cover"] --> s2["2 Executive summary"]
+  end
+  subgraph A2["Where to play"]
+    s3["3 Market"] --> s4["4 Why now"] --> s5["5 Segments"]
+  end
+  subgraph A3["How to win"]
+    s6["6 Problem and value"] --> s7["7 Competition"] --> s8["8 Right to win"] --> s9["9 Offer"]
+  end
+  subgraph A4["How it works and pays"]
+    s10["10 Unit economics"] --> s11["11 Go-to-market"] --> s12["12 Onboarding"] --> s13["13 Roadmap"] --> s14["14 Financials"]
+  end
+  subgraph A5["Decision"]
+    s15["15 Risks and the ask"]
+  end
+  A1 --> A2 --> A3 --> A4 --> A5
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class s2,s15 key
+  class s1,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14 soft
+```
+<!-- /diagram -->
+
+*Diagram 22. The 15-slide storyline in five acts: the answer, where to play, how to win, how it works and pays, and the decision.*
+
 | # | Slide | Title pattern | Content | Backup section |
 |---|---|---|---|---|
 | 1 | Cover | "Building [company]'s [segment] business" | Subtitle, date, conventions | 1 |
@@ -734,6 +1485,24 @@ Scenarios in FY32: conservative 4,300 hospitals and ₹10 crore EBITDA (peak fun
 | 15 | Risks and decision | "Approve [₹] for the pilot now, within a [₹] plan released gate by gate" | Top risks, first 90 days, the decision | 10, 11 |
 
 **Design rules (practitioner guidance).** Body text never below 24 px on a 1920 × 1080 slide; four or five type sizes; one dark, one light and one or two accent colours; text contrast of at least 4.5:1; colour never carries meaning alone (add the word); tables instead of long bullet lists; no paragraph text on slides.
+
+**Visuals for each slide.** The PNG files in `assets/charts/` and `assets/diagrams/` can be placed straight onto slides.
+
+| Slide | Visual |
+|---|---|
+| 3 Market opportunity | Figure 3, with Figure 2 or Figure 1 as support |
+| 4 Why now | Diagram 9, shown as four fact cards |
+| 5 Segments | Figure 4 |
+| 6 Customer problem and value | Figure 5; Diagram 12 for the pains |
+| 7 Competition | Diagram 11 (labelled illustrative) |
+| 8 Right to win | The outcome of Diagram 10 as two columns: what the company brings, what it must add |
+| 9 Offer | Figure 6 |
+| 10 Unit economics | Figure 7 |
+| 11 Go-to-market | Diagram 16; Figure 8 |
+| 12 Onboarding and implementation | Diagram 18; Figure 9 |
+| 13 Roadmap | Diagram 19 or Diagram 20 |
+| 14 Financials | Figures 10, 11 and 12; Figure 14 for sensitivity |
+| 15 Risks and decision | Diagram 21 |
 
 ---
 
@@ -764,6 +1533,44 @@ Scenarios in FY32: conservative 4,300 hospitals and ₹10 crore EBITDA (peak fun
 | Market-size method A | Total providers × share in scope |
 | Market-size method B | Total capacity × share of capacity in scope ÷ average size |
 
+Diagram 23 shows how these formulas chain from volume to EBITDA and peak funding; Diagram 15 shows the unit-economics chain.
+
+<!-- diagram: d23_revenue_ebitda_tree -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph V["Volume"]
+    direction LR
+    NEW["New customers"] --> LIVE["Customers live<br/>opening + new − lost"]
+    CH["Churn"] --> LIVE
+  end
+  subgraph RV["Revenue"]
+    direction LR
+    SUB["Subscription<br/>average live × ARPA"] ~~~ VAS["Value-added services"] ~~~ ONB["Onboarding fees<br/>in revenue, not in gross profit"]
+  end
+  GP["Gross profit<br/>subscription × margin + services × margin"]
+  subgraph C["Operating costs"]
+    direction LR
+    SM["Sales and marketing<br/>new × CAC + brand"] ~~~ IM["Implementation<br/>new × cost per go-live"] ~~~ FX["Product, engineering, G&A"]
+  end
+  EB["EBITDA<br/>gross profit − operating costs"]
+  CASH["Cumulative cash<br/>lowest point = peak funding"]
+  V --> RV --> GP --> EB
+  C --> EB
+  EB --> CASH
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  classDef warn fill:#fdecec,stroke:#ec4647,color:#191919
+  class EB,CASH key
+  class NEW,LIVE,SUB,ONB,VAS,CH,GP soft
+  class SM,IM,FX warn
+```
+<!-- /diagram -->
+
+*Diagram 23. How the formulas chain from volume to EBITDA and peak funding (the structure of `model/gtm_model.py`).*
+
+**Modelling note.** In the Jio model, onboarding fees count as revenue but not as gross profit, while implementation is charged at full cost. The P&L is therefore more conservative than the unit economics, which net the fee against implementation cost. At full pace the difference is about ₹8 crore of EBITDA a year (model output). Decide this treatment deliberately in your own model and state it in Section 1 of the backup document.
+
 ---
 
 ## 7. Dependency map: what to update when an input changes
@@ -783,19 +1590,69 @@ When you change a model input, rerun the model, then update every place below th
 | Peak funding, tranches | 2, 13, 15 | 1, 10 |
 | Fixed costs, headcount | 13, 14 | 2, 10, 11 |
 | Sensitivity results | 14 | 10 |
+| Charts (Figures 1–14) | Any slide that shows them | Any section that shows them; rerun `model/make_charts.py` |
+| Diagrams that carry numbers (8, 13, 19, 20) | 3, 6, 13 | 3, 6, 10; edit the `.mmd` file, then run `tools/sync_diagrams.py` |
 | Any revision | — | Header revision note |
 
 **Procedure.**
-1. Rerun the model and save its output.
+1. Rerun the model and `model/make_charts.py`, and save the output.
 2. List every headline figure that changed (old → new).
 3. Search the deck and the document for each old figure, and replace it.
 4. Check knock-on items that are not numbers: titles ("the first EBITDA-positive year"), risk tables, staffing, the cover email.
 5. Add a dated revision note.
-6. Regenerate the Word and PDF copies.
+6. Regenerate the Word and PDF copies, and the diagram PNGs (`python tools/sync_diagrams.py --render`).
+
+<!-- diagram: d24_change_procedure -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph R1["Recompute"]
+    direction LR
+    A["An input changes"] --> B["Rerun gtm_model.py<br/>and make_charts.py"] --> C["List changed figures<br/>old → new"]
+  end
+  subgraph R2["Propagate"]
+    direction LR
+    D["Search deck and document<br/>for each old figure"] --> E["Check knock-ons that are not<br/>numbers: titles, risks,<br/>staffing, cover email"]
+  end
+  subgraph R3["Record and reissue"]
+    direction LR
+    F["Add a dated<br/>revision note"] --> G["Regenerate Word and PDF<br/>copies and diagrams"]
+  end
+  R1 --> R2 --> R3
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class B key
+  class A,C,D,E,F,G soft
+```
+<!-- /diagram -->
+
+*Diagram 24. The change procedure in three stages: recompute, propagate, record and reissue.*
 
 ---
 
 ## 8. Quality checklist before you submit
+
+Run the checklist as five passes, each with a single question in mind (Diagram 25).
+
+<!-- diagram: d25_review_passes -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph X["Five review passes"]
+    direction LR
+    P1["1 · Story<br/>read only the titles"] --> P2["2 · Numbers<br/>every figure ties<br/>to the model"] --> P3["3 · Sources<br/>open every<br/>cited page"]
+    P3 --> P4["4 · Honesty<br/>assumptions and<br/>limits stated"] --> P5["5 · Outsider<br/>a reviewer who<br/>did not build it"]
+  end
+  X --> OK["Submit"]
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class OK key
+  class P1,P2,P3,P4,P5 soft
+```
+<!-- /diagram -->
+
+*Diagram 25. Five review passes before you submit (practitioner guidance).*
+
 
 **Answer and story**
 - [ ] The executive summary states 3–5 recommendations, each with a number, and the decision asked for.
@@ -826,6 +1683,13 @@ When you change a model input, rerun the model, then update every place below th
 - [ ] Incentives and unconfirmed schemes are left out of the base case.
 - [ ] Unverified sources are flagged.
 
+**Visuals**
+- [ ] Every chart title states the finding; the subtitle gives the measure, the unit and the source.
+- [ ] Charts are drawn from the same model run as the text, not by hand.
+- [ ] No chart has two y-axes; gains and losses carry a printed sign, not colour alone.
+- [ ] Judgement-based positions (2×2 grids) are labelled "illustrative".
+- [ ] Each diagram has about 12 boxes at most and reads without the text around it.
+
 **Delivery**
 - [ ] Links work for the reader, and Word and PDF copies are attached.
 - [ ] Prices state whether tax is included; units and fiscal years are defined.
@@ -836,6 +1700,32 @@ When you change a model input, rerun the model, then update every place below th
 ## 9. Lessons learned from the Jio case
 
 Each lesson records what happened, why it mattered, and the rule it produced. Lessons 1–8 are findings from reviewing the Jio study; they are this manual's own record, not external sources.
+
+<!-- diagram: d26_case_timeline -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph B["Build"]
+    direction TB
+    b1["Brief<br/>assignment refined into a<br/>research-and-build prompt"] --> b2["First version<br/>15-slide deck, 12-section<br/>document, financial model"]
+  end
+  subgraph F["Fix"]
+    direction TB
+    f1["Source check<br/>a figure credited to NHCX was<br/>corrected after opening the page"] --> f2["Access<br/>a shared link failed, so Word<br/>and PDF copies were attached"] --> f3["Register gaps<br/>sizing wallets added<br/>with full build-ups"] --> f4["Cost review<br/>fixed costs halved, with build-up,<br/>sensitivity and a new risk"]
+  end
+  subgraph K["Codify"]
+    direction TB
+    k1["This toolkit<br/>manual, model, charts,<br/>diagrams, templates, prompts"]
+  end
+  B --> F --> K
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class k1 key
+  class b1,b2,f1,f2,f3,f4 soft
+```
+<!-- /diagram -->
+
+*Diagram 26. How the Jio study evolved: the first build, four fixes and this toolkit. Lessons 1–9 below record what each fix taught.*
 
 | # | What happened | Why it mattered | Rule |
 |---|---|---|---|
@@ -863,6 +1753,7 @@ The guidance in this manual rests on these assumptions. If one is wrong for your
 | Customers buy on measurable money gains. | In consumer markets or for mandated purchases, the value case is about convenience, brand or compliance. | Replace the ROI case with willingness-to-pay research, adoption curves or compliance deadlines. |
 | The evaluator wants a recommendation and a funded plan. | If the brief asks for options only, a single recommendation may overreach. | Present two or three options with criteria, then a recommendation. |
 | Fiscal years, currency and unit conventions follow India. | Elsewhere, lakh and crore confuse readers. | Use millions and billions and the local fiscal year; keep the conventions block in Section 1. |
+| Readers open the manual on GitHub, which draws Mermaid diagrams. | Other Markdown viewers may show the diagram code instead of the picture; GitHub's Mermaid version can also lag the newest syntax. | Open the PNG copies in `assets/diagrams/`, or use a viewer with Mermaid support. The diagrams use diagram types available since Mermaid 10 and were checked with Mermaid 11. |
 
 ---
 
@@ -886,6 +1777,17 @@ Jio small-hospital study, revised plan of 23 November 2026 (fixed costs halved).
 | Peak funding | ₹90 crore (FY30); tranches ₹25 / ₹35 / ₹30 crore |
 | Fixed costs | Product and engineering ₹17.5–27.5 crore; G&A and partner programme ₹5–9 crore a year |
 | Jio business team | About 30 / 80 / 150 people by the end of the pilot, scale and national phases |
+
+The four charts that carry the case:
+
+<p>
+<img src="assets/charts/03_tam_sam_som.png" width="49%" alt="TAM, SAM and SOM in FY32">
+<img src="assets/charts/05_roi_waterfall_30_beds.png" width="49%" alt="30-bed hospital value case">
+<img src="assets/charts/11_revenue_and_ebitda.png" width="49%" alt="Revenue and EBITDA by year">
+<img src="assets/charts/12_cumulative_cash.png" width="49%" alt="Cumulative cash by scenario">
+</p>
+
+*Figures 3, 5, 11 and 12: the market, the customer's return, profit, and the funding need (model output).*
 
 ---
 
@@ -924,3 +1826,61 @@ Sources behind the factual figures in the worked example. All were used for the 
 - [Inc42: HealthPlix revenue, FY25](https://inc42.com/company/healthplix/overview/)
 
 **Not verified.** The Digital Health Incentive Scheme's terms after Corrigendum 6 (November 2025) could not be confirmed; the plan treats the scheme as upside only.
+
+**Tools used for the visuals**
+- [GitHub Docs: Creating diagrams (Mermaid in Markdown files)](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
+- [Mermaid documentation](https://mermaid.js.org/)
+
+---
+
+## 13. List of figures and diagrams
+
+**Figures** (data charts drawn by `model/make_charts.py`; all values are model outputs)
+
+| # | Title | Section | File |
+|---|---|---|---|
+| 1 | Two sizing methods bracket the market | 4 · Section 3 | `assets/charts/01_market_triangulation.png` |
+| 2 | Hospitals by bed-size band | 4 · Section 3 | `assets/charts/02_size_bands.png` |
+| 3 | TAM, SAM and SOM in FY32 | 4 · Section 3; 11 | `assets/charts/03_tam_sam_som.png` |
+| 4 | Segment map: count, wallet, serviceable market | 4 · Section 3 | `assets/charts/04_segment_map.png` |
+| 5 | 30-bed hospital value case (waterfall) | 4 · Section 6; 11 | `assets/charts/05_roi_waterfall_30_beds.png` |
+| 6 | Tier prices against the market range | 4 · Section 7 | `assets/charts/06_pricing_vs_market.png` |
+| 7 | Unit economics by channel against guardrails | 4 · Section 8 | `assets/charts/07_unit_economics_by_channel.png` |
+| 8 | New hospitals by channel | 4 · Section 9 | `assets/charts/08_channel_mix.png` |
+| 9 | Implementers needed | 4 · Section 9 | `assets/charts/09_implementation_capacity.png` |
+| 10 | Hospitals live by scenario | 4 · Section 10 | `assets/charts/10_hospitals_by_scenario.png` |
+| 11 | Revenue and EBITDA | 4 · Section 10; 11 | `assets/charts/11_revenue_and_ebitda.png` |
+| 12 | Cumulative cash and peak funding | 4 · Section 10; 11 | `assets/charts/12_cumulative_cash.png` |
+| 13 | Operating costs by line | 4 · Section 10 | `assets/charts/13_operating_cost_mix.png` |
+| 14 | Sensitivity of FY32 EBITDA (tornado) | 4 · Section 10 | `assets/charts/14_sensitivity_tornado.png` |
+
+**Diagrams** (Mermaid source in `assets/diagrams/*.mmd`, PNG copy alongside)
+
+| # | Title | Type | Section |
+|---|---|---|---|
+| 1 | Parts of a GTM study | Mind map | Summary |
+| 2 | Order of work | Process flow | 1.3 |
+| 3 | The 15 principles by group | Mind map | 2 |
+| 4 | Workflow in four stages | Process flow | 3 |
+| 5 | Source hierarchy | Stacked levels | 3 · Step 2 |
+| 6 | How the 12 sections build the argument | Grouped blocks | 4 |
+| 7 | Rating an assumption | Decision tree | 4 · Section 2 |
+| 8 | Market sizing logic | Driver flow | 4 · Section 3 |
+| 9 | Forces to product requirements | Three-column chain | 4 · Section 4 |
+| 10 | Testing the right to win | Decision tree | 4 · Section 5 |
+| 11 | Competitive positioning (illustrative) | 2×2 grid | 4 · Section 5 |
+| 12 | Pains by persona | Mind map | 4 · Section 6 |
+| 13 | Customer ROI logic | Driver tree | 4 · Section 6 |
+| 14 | Choosing the pricing metric | Decision tree | 4 · Section 7 |
+| 15 | Unit-economics driver tree | Driver tree | 4 · Section 8 |
+| 16 | Channel model | Role map | 4 · Section 9 |
+| 17 | Sales playbook | Process flow | 4 · Section 9 |
+| 18 | Onboarding journey | Process flow | 4 · Section 9 |
+| 19 | Roadmap with funding gates | Gantt | 4 · Section 10 |
+| 20 | Release tests between gates | Gated flow | 4 · Section 10 |
+| 21 | Risks by likelihood and impact | 2×2 grid | 4 · Section 11 |
+| 22 | Deck storyline in five acts | Grouped blocks | 5 |
+| 23 | Volume to EBITDA and peak funding | Driver tree | 6 |
+| 24 | Change procedure | Process flow | 7 |
+| 25 | Five review passes | Process flow | 8 |
+| 26 | How the Jio study evolved | Grouped timeline | 9 |
