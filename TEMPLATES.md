@@ -2,6 +2,8 @@
 
 Blank tables for every section of the backup document described in `GTM_STUDY_MANUAL.md`, Section 4. Copy a block, delete the guidance lines in *italics*, and fill it in. Keep the column order: reviewers learn to scan it.
 
+Near the end you will also find a **visuals plan** and seven **diagram starters** (process flow, decision tree, mind map, 2×2 grid, roadmap, driver tree, cause-and-effect chain). Section 1.4 of the manual says which visual suits which job.
+
 Conventions to fill in once:
 
 | Item | Value |
@@ -52,17 +54,17 @@ This document holds the workings behind the [executive deck](LINK): every assump
 | # | Assumption | Value | Source or rationale | Confidence |
 |---|---|---|---|---|
 | **Market** | | | | |
-| 1 | Total providers in the country | | | |
-| 2 | Share in the target size range | | | |
-| 3 | Customers in scope (base case and range) | | | |
-| 4 | Size-band split | | | |
-| 5 | Share with the key payer or need (e.g. insured) | | | |
-| 6 | Digital maturity split by segment | | | |
-| 7 | Share in small chains or groups | | | |
+| 1 | Total providers in the country | | | | |
+| 2 | Share in the target size range | | | | |
+| 3 | Customers in scope (base case and range) | | | | |
+| 4 | Size-band split | | | | |
+| 5 | Share with the key payer or need (e.g. insured) | | | | |
+| 6 | Digital maturity split by segment | | | | |
+| 7 | Share in small chains or groups | | | | |
 | **Customer economics** | | | | |
-| 8 | Revenue of a typical small customer | | | |
-| 9 | Revenue of a typical large customer | | | |
-| 10 | Share of revenue affected by the key pain | | | |
+| 8 | Revenue of a typical small customer | | | | |
+| 9 | Revenue of a typical large customer | | | | |
+| 10 | Share of revenue affected by the key pain | | | | |
 | 11–15 | Each ROI lever (leakage, deductions, cash cycle, staff time, waste) | | | |
 | **The business** | | | | |
 | 16 | List price per unit a month, by tier | | | |
@@ -436,25 +438,214 @@ All pages were accessed in [month year]. Secondary reports of official data shou
 
 ---
 
+## Visuals plan
+
+Fill this in after the storyline and before you draw anything. Each row needs a message; a visual without a message is decoration. See `GTM_STUDY_MANUAL.md`, Section 1.4, for which visual suits which job.
+
+| Backup section | Message the visual must carry (a full sentence) | Visual | Data and source | Slide | Figure or diagram no. |
+|---|---|---|---|---|---|
+| 2 Assumptions register | *e.g. "14 of 30 assumptions are Low; most concern customer economics"* | *Table; decision tree for ratings* | | — | |
+| 3 Market sizing | | *Dot range; size bands; TAM/SAM/SOM bars; segment bubbles* | | 3, 5 | |
+| 4 Adoption and forces | | *Three-column chain; fact cards* | | 4 | |
+| 5 Competition and right to win | | *Decision tree; 2×2 grid (illustrative)* | | 7, 8 | |
+| 6 Pains and value case | | *Persona mind map; ROI driver tree; waterfall* | | 6 | |
+| 7 Pricing | | *Metric decision tree; price lines over the market range* | | 9 | |
+| 8 Unit economics | | *Driver tree; channel bars with guardrails* | | 10 | |
+| 9 GTM and implementation | | *Channel map; playbook flow; onboarding flow; mix bars; capacity bars* | | 11, 12 | |
+| 10 Projections and funding | | *Scenario lines; revenue and EBITDA panels; cash line; cost stack; tornado; roadmap; gate flow* | | 13, 14 | |
+| 11 Risks | | *Likelihood × impact grid* | | 15 | |
+
+**Chart checklist** (tick for every chart)
+
+- [ ] The title states the finding as a sentence; the subtitle gives the measure, unit and source.
+- [ ] One axis; two measures with different scales are split into two panels.
+- [ ] Colours follow the job: one blue for one series; blue, orange, aqua, yellow for categories; grey for out of scope; red and blue only for loss and gain, with signs printed.
+- [ ] Data labelled directly; a legend only where labels would collide.
+- [ ] Drawn from the model run (`python model/make_charts.py`), not by hand.
+
+---
+
+## Diagram starters
+
+Copy a starter from `assets/diagrams/starters/` into `assets/diagrams/`, rename it, and replace the placeholder text. To show it in a Markdown file, write the start marker `<!-- diagram: d27_your_diagram -->` on one line, an empty Mermaid code block on the next lines, and the end marker `<!-- /diagram -->` after it, as in the starters below. Then run `python tools/sync_diagrams.py`, which copies the Mermaid text from the `.mmd` file into the block.
+
+Keep each diagram to about 12 boxes and five per row. Use `<br/>` for a second line inside a box. Put any label that contains punctuation inside double quotes.
+
+**1. Process flow, in rows** (sales playbook, onboarding, change procedure)
+
+<!-- diagram: starters/s01_process_flow -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TB
+  subgraph R1["Stage 1: replace"]
+    direction LR
+    A["Step 1<br/>owner or detail"] --> B["Step 2<br/>owner or detail"] --> C["Step 3<br/>owner or detail"]
+  end
+  subgraph R2["Stage 2: replace"]
+    direction LR
+    D["Step 4<br/>owner or detail"] --> E["Step 5<br/>the outcome"]
+  end
+  R1 --> R2
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class E key
+  class A,B,C,D soft
+```
+<!-- /diagram -->
+
+**2. Decision tree** (rate an assumption, test the right to win, choose a pricing metric)
+
+<!-- diagram: starters/s02_decision_tree -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart TD
+  A["Item to classify"] --> Q1{{"Question 1?"}}
+  Q1 -- no --> X["Outcome A<br/>what to do"]
+  Q1 -- yes --> Q2{{"Question 2?"}}
+  Q2 -- no --> Y["Outcome B<br/>what to do"]
+  Q2 -- yes --> Z["Outcome C<br/>what to do"]
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class Z key
+  class A,Q1,Q2,X,Y soft
+```
+<!-- /diagram -->
+
+**3. Mind map** (parts of a whole, pains by persona)
+
+<!-- diagram: starters/s03_mind_map -->
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0f4a96", "primaryTextColor": "#ffffff", "cScale0": "#0f4a96", "cScaleLabel0": "#ffffff", "cScale1": "#257de0", "cScaleLabel1": "#ffffff", "cScale2": "#84b9f3", "cScaleLabel2": "#191919", "cScale3": "#1b64be", "cScaleLabel3": "#ffffff", "cScale4": "#c9dcf5", "cScaleLabel4": "#191919", "cScale5": "#5a9be8", "cScaleLabel5": "#191919"}}}%%
+mindmap
+  root((Topic))
+    Branch 1
+      Point 1a
+      Point 1b
+    Branch 2
+      Point 2a
+    Branch 3
+      Point 3a
+      Point 3b
+    Branch 4
+      Point 4a
+```
+<!-- /diagram -->
+
+**4. 2×2 grid** (competitive positioning, risks). Coordinates run from 0 to 1. Label judgement-based positions "illustrative".
+
+<!-- diagram: starters/s04_two_by_two -->
+```mermaid
+%%{init: {"themeVariables": {"quadrant1Fill": "#dbe8fa", "quadrant2Fill": "#eef3fb", "quadrant3Fill": "#f7f9fc", "quadrant4Fill": "#eef3fb", "quadrant1TextFill": "#191919", "quadrant2TextFill": "#191919", "quadrant3TextFill": "#191919", "quadrant4TextFill": "#191919", "quadrantPointFill": "#257de0", "quadrantPointTextFill": "#191919", "quadrantXAxisTextFill": "#666666", "quadrantYAxisTextFill": "#666666", "quadrantTitleFill": "#191919", "quadrantInternalBorderStrokeFill": "#c2c2c2", "quadrantExternalBorderStrokeFill": "#c2c2c2"}}}%%
+quadrantChart
+  title Replace with a title that states the finding
+  x-axis Low criterion X --> High criterion X
+  y-axis Low criterion Y --> High criterion Y
+  quadrant-1 Top right meaning
+  quadrant-2 Top left meaning
+  quadrant-3 Bottom left meaning
+  quadrant-4 Bottom right meaning
+  Item A: [0.25, 0.70]
+  Item B: [0.60, 0.40]
+  Item C: [0.80, 0.85]
+```
+<!-- /diagram -->
+
+**5. Roadmap with gates** (phases, funding tranches, gate reviews)
+
+<!-- diagram: starters/s05_roadmap_gantt -->
+```mermaid
+%%{init: {"gantt": {"leftPadding": 90, "fontSize": 13, "sectionFontSize": 13, "barHeight": 26}, "themeVariables": {"taskBkgColor": "#257de0", "taskBorderColor": "#1b64be", "taskTextColor": "#ffffff", "taskTextLightColor": "#ffffff", "taskTextOutsideColor": "#191919", "taskTextDarkColor": "#191919", "sectionBkgColor": "#f7f9fc", "altSectionBkgColor": "#ffffff", "sectionBkgColor2": "#eef3fb", "gridColor": "#e7e7e7", "titleColor": "#191919"}}}%%
+gantt
+  title Replace with the roadmap title
+  dateFormat YYYY-MM-DD
+  axisFormat %b %Y
+  tickInterval 6month
+  todayMarker off
+  section Phase 1
+  Budget, what it buys :p1, 2027-01-01, 2027-09-30
+  Gate 1 review :milestone, m1, 2027-09-30, 0d
+  section Phase 2
+  Budget, what it buys :p2, 2027-10-01, 2028-09-30
+  Gate 2 review :milestone, m2, 2028-09-30, 0d
+  section Phase 3
+  Budget, what it buys :p3, 2028-10-01, 2029-12-31
+```
+<!-- /diagram -->
+
+**6. Driver tree** (ROI case, unit economics, revenue to EBITDA). The `~~~` links are invisible; they keep the boxes in a group stacked.
+
+<!-- diagram: starters/s06_driver_tree -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph IN["Inputs"]
+    direction TB
+    I1["Input 1"] ~~~ I2["Input 2"] ~~~ I3["Input 3"]
+  end
+  subgraph MID["Building blocks"]
+    direction TB
+    B1["Block 1<br/>formula"] ~~~ B2["Block 2<br/>formula"]
+  end
+  R{{"Result<br/>formula and guardrail"}}
+  IN --> MID --> R
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class R key
+  class I1,I2,I3,B1,B2 soft
+```
+<!-- /diagram -->
+
+**7. Cause-and-effect chain** (forces → customer actions → product requirements)
+
+<!-- diagram: starters/s07_cause_effect_chain -->
+```mermaid
+%%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
+flowchart LR
+  subgraph F["Force"]
+    direction TB
+    f1["Force 1"]
+    f2["Force 2"]
+  end
+  subgraph D["What the customer must now do"]
+    direction TB
+    d1["Action 1"]
+    d2["Action 2"]
+  end
+  subgraph P["What the product must have"]
+    direction TB
+    p1["Requirement 1"]
+    p2["Requirement 2"]
+  end
+  f1 --> d1 --> p1
+  f2 --> d2 --> p2
+  classDef key fill:#257de0,stroke:#1b64be,color:#ffffff
+  classDef soft fill:#eef3fb,stroke:#84b9f3,color:#191919
+  class p1,p2 key
+  class f1,f2,d1,d2 soft
+```
+<!-- /diagram -->
+
+---
+
 ## Deck storyline checklist
 
-| # | Slide | Action title (full sentence) | Key number | Source line |
-|---|---|---|---|---|
-| 1 | Cover | | | |
-| 2 | Executive summary | | | |
-| 3 | Market opportunity | | | |
-| 4 | Why now | | | |
-| 5 | Segments | | | |
-| 6 | Customer problem and value | | | |
-| 7 | Competition and positioning | | | |
-| 8 | Right to win | | | |
-| 9 | Offer | | | |
-| 10 | Unit economics | | | |
-| 11 | Go-to-market | | | |
-| 12 | Onboarding and implementation | | | |
-| 13 | Roadmap | | | |
-| 14 | Financials | | | |
-| 15 | Risks and decision | | | |
+| # | Slide | Action title (full sentence) | Key number | Visual | Source line |
+|---|---|---|---|---|---|
+| 1 | Cover | | | | |
+| 2 | Executive summary | | | | |
+| 3 | Market opportunity | | | | |
+| 4 | Why now | | | | |
+| 5 | Segments | | | | |
+| 6 | Customer problem and value | | | | |
+| 7 | Competition and positioning | | | | |
+| 8 | Right to win | | | | |
+| 9 | Offer | | | | |
+| 10 | Unit economics | | | | |
+| 11 | Go-to-market | | | | |
+| 12 | Onboarding and implementation | | | | |
+| 13 | Roadmap | | | | |
+| 14 | Financials | | | | |
+| 15 | Risks and decision | | | | |
 
 ---
 
