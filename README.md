@@ -2,7 +2,7 @@
 
 A method, templates and a financial model for building go-to-market (GTM) strategies, executive decks and backup documents for B2B market-entry studies.
 
-Built from a worked example: Reliance Jio entering India's small-hospital (<100 beds) software market, November 2026.
+Built from a worked example: Telecom Leader (a placeholder for a leading Indian telecom provider) entering India's small-hospital (<100 beds) software market, November 2026.
 
 ## What's inside
 
