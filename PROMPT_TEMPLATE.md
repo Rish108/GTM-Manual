@@ -1,23 +1,23 @@
 # GTM Study Prompt Template
 
-A reusable prompt for briefing an AI research tool (ideally one with web search or a deep-research mode) to build a GTM strategy, executive deck and backup document. It is the generalised version of the prompt used for the Jio small-hospital study.
+A reusable prompt for briefing an AI research tool (ideally one with web search or a deep-research mode) to build a GTM strategy, executive deck and backup document. It is the generalised version of the prompt used for the Telecom Leader small-hospital study.
 
 ## How to use it
 
 1. Replace every `{PLACEHOLDER}` in the main prompt. The table below lists them.
 2. Keep values in `[square brackets]` as defaults, or change them.
 3. Run the main prompt. Review the research before the tool writes the plan.
-4. Run the follow-up prompts in order. Prompts 1–8 catch the errors that went into the Jio study's first draft (see `GTM_STUDY_MANUAL.md`, Section 9); prompts 9 and 10 add and check the charts and diagrams.
+4. Run the follow-up prompts in order. Prompts 1–8 catch the errors that went into the Telecom Leader study's first draft (see `GTM_STUDY_MANUAL.md`, Section 9); prompts 9 and 10 add and check the charts and diagrams.
 
-| Placeholder | Meaning | Jio example |
+| Placeholder | Meaning | Telecom Leader example |
 |---|---|---|
-| `{COMPANY}` | Company entering the market | Reliance Jio (Jio Platforms) |
+| `{COMPANY}` | Company entering the market | Telecom Leader (a leading Indian telecom provider) |
 | `{SEGMENT}` | Target customer segment and size limit | Private hospitals with fewer than 100 beds |
 | `{COUNTRY}` | Market | India |
 | `{PRODUCT}` | Product assumed available | Hospital Information Management System (HIMS) |
 | `{MODULES}` | Assumed product scope | Registration/OPD, IPD, billing, pharmacy, lab, insurance desk, EMR, ABDM integration, dashboards |
 | `{UNIT}` | Pricing and sizing unit | Bed |
-| `{ASSETS}` | Company assets to test | Fibre and AirFiber connectivity, cloud, devices and financing, retail and SMB reach, group health assets |
+| `{ASSETS}` | Company assets to test | Fibre and fixed wireless connectivity, cloud, devices and financing, retail and SMB reach, group health assets |
 | `{OFFICIAL_SOURCES}` | Regulators and official datasets | National Health Authority, ABDM registries, PM-JAY data, NABH, IRDAI |
 | `{INDUSTRY_SOURCES}` | Industry bodies and consultancies | FICCI, CII, NATHEALTH, KPMG, EY, CRISIL, Redseer |
 | `{COMPETITORS}` | Known competitors to start from | KareXpert, Insta by Practo, Birlamedisoft, Suvarna, public options |
