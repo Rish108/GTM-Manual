@@ -2,7 +2,7 @@
 
 **A practitioner's manual for building a go-to-market (GTM) strategy, business plan and backup document**
 
-Version 1.1 · December 2026 · Worked example: Reliance Jio entering India's small-hospital software market (hospitals with fewer than 100 beds)
+Version 1.1 · December 2026 · Worked example: Telecom Leader (a placeholder for a leading Indian telecom provider) entering India's small-hospital software market (hospitals with fewer than 100 beds)
 
 Version 1.1 adds 14 data charts drawn from the financial model and 26 diagrams (process flows, decision trees, mind maps, 2×2 grids and roadmaps). Section 1.4 explains which visual to use for which job; Section 13 lists them all.
 
@@ -10,7 +10,7 @@ Version 1.1 adds 14 data charts drawn from the financial model and 26 diagrams (
 
 ## Summary
 
-A GTM study answers one question for a decision-maker: **where should we play, how will we win, and is it worth the money?** This manual sets out the method used to build the Jio small-hospital study, so that the same method can be reused for any company, product or segment.
+A GTM study answers one question for a decision-maker: **where should we play, how will we win, and is it worth the money?** This manual sets out the method used to build the Telecom Leader small-hospital study, so that the same method can be reused for any company, product or segment.
 
 The method rests on three ideas:
 
@@ -27,7 +27,7 @@ The manual has six working parts:
 | Backup document blueprint | All 12 sections: purpose, required tables, methods, worked example, pitfalls | Section 4 |
 | Executive deck blueprint | The 15-slide storyline and how it maps to the backup document | Section 5 |
 | Formulas, dependency map, checklist, lessons learned | The tools that keep the numbers right and consistent | Sections 6–9 |
-| Visual toolkit | Which chart or diagram to use for which job, with 14 charts and 26 diagrams from the Jio case | Sections 1.4, 4 and 13 |
+| Visual toolkit | Which chart or diagram to use for which job, with 14 charts and 26 diagrams from the Telecom Leader case | Sections 1.4, 4 and 13 |
 
 The map below shows how the parts fit together.
 
@@ -85,7 +85,7 @@ Files in this repository:
 6. [Formula sheet and definitions](#6-formula-sheet-and-definitions)
 7. [Dependency map: what to update when an input changes](#7-dependency-map-what-to-update-when-an-input-changes)
 8. [Quality checklist before you submit](#8-quality-checklist-before-you-submit)
-9. [Lessons learned from the Jio case](#9-lessons-learned-from-the-jio-case)
+9. [Lessons learned from the Telecom Leader case](#9-lessons-learned-from-the-telecom-leader-case)
 10. [Assumptions behind this manual](#10-assumptions-behind-this-manual)
 11. [Worked example at a glance](#11-worked-example-at-a-glance)
 12. [Sources](#12-sources)
@@ -111,7 +111,7 @@ It is built for business-to-business (B2B) markets with many small customers, su
 | Output | Purpose | Typical size |
 |---|---|---|
 | Executive deck | States the recommendation and the decision asked for; presentable in about 20 minutes | 12–15 slides |
-| Backup document | Holds every assumption, calculation and source so the deck can be tested | 8–12 pages target (the Jio document grew to about 25 pages; see Section 9) |
+| Backup document | Holds every assumption, calculation and source so the deck can be tested | 8–12 pages target (the Telecom Leader document grew to about 25 pages; see Section 9) |
 | Financial model | The single source of every number | One script or spreadsheet |
 | Charts and diagrams | Carry the key numbers and the logic, on slides and in the document | One or two per document section (Section 1.4) |
 | Cover email | Shares the files, states limits on the data and asks for a meeting | 150–250 words |
@@ -206,7 +206,7 @@ python tools/sync_diagrams.py --render   # also redraws the diagram PNGs (needs 
 
 ## 2. The 15 GTM principles
 
-Each principle has the same layout: what it means, why it matters, how to apply it, how it was applied in the Jio case, and a check you can run on your own work. These principles are practitioner guidance (no single source). Where a principle relies on a fact, the fact is cited.
+Each principle has the same layout: what it means, why it matters, how to apply it, how it was applied in the Telecom Leader case, and a check you can run on your own work. These principles are practitioner guidance (no single source). Where a principle relies on a fact, the fact is cited.
 
 <!-- diagram: d03_principles_map -->
 ```mermaid
@@ -249,7 +249,7 @@ mindmap
 - Write all slide titles before any slide body. Read only the titles: they should tell the whole story.
 - Start each section of the backup document with a sentence that gives that section's answer and its key number.
 
-**Jio example.** Executive summary title: "Enter through insured nursing homes, win on claims, and scale through local partners." Each of the five summary rows carries one number: 11,100 hospitals in the beachhead, a 4.2× customer return, ₹850 per bed a month, 60% of new hospitals through partners, ₹248 crore revenue in FY32 (model output).
+**Telecom Leader example.** Executive summary title: "Enter through insured nursing homes, win on claims, and scale through local partners." Each of the five summary rows carries one number: 11,100 hospitals in the beachhead, a 4.2× customer return, ₹850 per bed a month, 60% of new hospitals through partners, ₹248 crore revenue in FY32 (model output).
 
 **Check.** Cover the slide bodies and read the titles aloud. Does a listener know what you recommend and why?
 
@@ -261,7 +261,7 @@ mindmap
 
 **How to apply it.** Use a three-column table: Option · Verdict · Reason. Keep at least one rejected option for every choice.
 
-**Jio example.** Pricing metric: per bed per month was chosen. Per user (penalises adding staff), per transaction (unpredictable bills), one-time licence (cash barrier) and advertising-funded free software (small revenue pool, data-trust risk) were rejected, each with a reason.
+**Telecom Leader example.** Pricing metric: per bed per month was chosen. Per user (penalises adding staff), per transaction (unpredictable bills), one-time licence (cash barrier) and advertising-funded free software (small revenue pool, data-trust risk) were rejected, each with a reason.
 
 **Check.** Can you point to a rejected option for segment, pricing, channel and implementation?
 
@@ -276,7 +276,7 @@ mindmap
 - For each asset, explain *how* it changes the customer's decision or your costs. If it changes neither, it is not an advantage.
 - Look for assets inside the wider group, such as investments in adjacent companies.
 
-**Jio example.** Assets: 28.6 million fixed-broadband premises including 14 million on AirFiber (June 2026 quarter), about 52 crore customers, a Reliance investment in the hospital-software company KareXpert (520+ hospitals), and the JioHealthHub consumer app holding ABHA health records (sources in Section 12). Gaps: no healthcare sales skills, no implementation capacity, and patient-data trust. Conclusion: partner for the product, own the customer, win on distribution and bundling.
+**Telecom Leader example.** Assets: 28.6 million fixed-broadband premises including 14 million on fixed wireless (June 2026 quarter), about 52 crore customers, a parent-group investment in the hospital-software company KareXpert (520+ hospitals), and Telecom Leader's consumer health app holding ABHA health records (sources in Section 12). Gaps: no healthcare sales skills, no implementation capacity, and patient-data trust. Conclusion: partner for the product, own the customer, win on distribution and bundling.
 
 **Check.** For each claimed advantage, can you name the customer behaviour or cost line it changes?
 
@@ -292,7 +292,7 @@ mindmap
 - Divide total benefit by total cost (software, bundle, onboarding spread over 3 years).
 - Stress-test: show the return at half the benefit.
 
-**Jio example.** A 30-bed hospital gains about ₹15.2 lakh a year for an all-in cost of ₹3.6 lakh, a 4.2× return with payback in under 3 months; at half the benefit it is still 2.1× (model output; drivers in the assumptions register).
+**Telecom Leader example.** A 30-bed hospital gains about ₹15.2 lakh a year for an all-in cost of ₹3.6 lakh, a 4.2× return with payback in under 3 months; at half the benefit it is still 2.1× (model output; drivers in the assumptions register).
 
 **Check.** Would the offer still pay back within a year if every benefit were half your estimate?
 
@@ -307,7 +307,7 @@ mindmap
 - Score each segment on pain, ability to pay, reachability and competition.
 - Name one beachhead, one "wave 2" segment, and segments you will *not* chase.
 
-**Jio example.** Five segments. Beachhead: insured nursing homes with 10–50 beds (about 11,100), because claims losses are largest, they already file scheme claims online, and they cluster in towns. Wave 2: cash-led nursing homes. Not a target: micro units under 10 beds, where a government clinic app costs ₹299 a month (PIB, June 2026).
+**Telecom Leader example.** Five segments. Beachhead: insured nursing homes with 10–50 beds (about 11,100), because claims losses are largest, they already file scheme claims online, and they cluster in towns. Wave 2: cash-led nursing homes. Not a target: micro units under 10 beds, where a government clinic app costs ₹299 a month (PIB, June 2026).
 
 **Check.** Can you say in one sentence why the beachhead goes first, and which segment you are deliberately ignoring?
 
@@ -323,7 +323,7 @@ mindmap
 - Keep direct sales for larger customers and reference accounts.
 - Look for analogues: how did software for similar small businesses scale in this country?
 
-**Jio example.** Certified partners (local IT firms, accounting-software resellers, equipment dealers, accreditation consultants) bring 60% of new hospitals by FY31. Analogue: Marg ERP reached more than 10 lakh users through 850+ partner and support centres (SoftwareSuggest).
+**Telecom Leader example.** Certified partners (local IT firms, accounting-software resellers, equipment dealers, accreditation consultants) bring 60% of new hospitals by FY31. Analogue: Marg ERP reached more than 10 lakh users through 850+ partner and support centres (SoftwareSuggest).
 
 **Check.** Do you know the cost of acquiring one customer in each channel, and which channel brings most of the volume?
 
@@ -338,7 +338,7 @@ mindmap
 - Show launch-year and steady-state unit economics separately.
 - Show every channel, and explain any channel that misses a guardrail.
 
-**Jio example.** FY30: ARPA ₹2.79 lakh, gross margin 62%, all-in acquisition cost ₹90,200, payback about 6.3 months, LTV:CAC 8.8×. Direct sales misses the payback guardrail in FY28 (13 months) but is kept because larger hospitals pay 2–3× more (model output).
+**Telecom Leader example.** FY30: ARPA ₹2.79 lakh, gross margin 62%, all-in acquisition cost ₹90,200, payback about 6.3 months, LTV:CAC 8.8×. Direct sales misses the payback guardrail in FY28 (13 months) but is kept because larger hospitals pay 2–3× more (model output).
 
 **Check.** Does every channel meet the guardrails by the steady-state year? If not, have you explained why it stays?
 
@@ -353,7 +353,7 @@ mindmap
 - Benchmark against market prices and against the customer's ability to pay.
 - Package three tiers: an entry tier, a recommended tier with the key value module, and an advanced tier.
 
-**Jio example.** ₹500 / ₹850 / ₹1,250 per bed a month. The recommended Growth tier carries the insurance and claims desk, the module tied to the biggest pain. A 30-bed hospital pays ₹3.1 lakh a year, at the low end of the ₹3–12 lakh market range for 25–100 beds (OneCity, 2026).
+**Telecom Leader example.** ₹500 / ₹850 / ₹1,250 per bed a month. The recommended Growth tier carries the insurance and claims desk, the module tied to the biggest pain. A 30-bed hospital pays ₹3.1 lakh a year, at the low end of the ₹3–12 lakh market range for 25–100 beds (OneCity, 2026).
 
 **Check.** Does the recommended tier contain the feature that solves the top-ranked pain?
 
@@ -369,7 +369,7 @@ mindmap
 - Method C: a floor check from a registry, scheme or network list.
 - State the base case and why you chose it.
 
-**Jio example.** Method A gave 39,750; Method B gave 25,250; the floor check (PM-JAY private empanelment, 14,194) supported the lower bound. Base case: 35,000 (range 25,000–40,000) (model output from NIPFP and CDDEP data).
+**Telecom Leader example.** Method A gave 39,750; Method B gave 25,250; the floor check (PM-JAY private empanelment, 14,194) supported the lower bound. Base case: 35,000 (range 25,000–40,000) (model output from NIPFP and CDDEP data).
 
 **Check.** Could a reviewer rebuild your market size from the table alone?
 
@@ -385,9 +385,9 @@ mindmap
 - Rate an assumption Low unless you have a source or a build-up behind it.
 - Link the pilot's targets to the Low-confidence assumptions, so the pilot tests them.
 
-**Jio example.** 30 assumptions; 14 rated Low (mostly hospital economics, digital maturity and fixed costs). The pilot gates test the riskiest ones: go-live time, share of bills raised in the system, claim turnaround and retention.
+**Telecom Leader example.** 30 assumptions; 14 rated Low (mostly hospital economics, digital maturity and fixed costs). The pilot gates test the riskiest ones: go-live time, share of bills raised in the system, claim turnaround and retention.
 
-**Check.** Is every input of the model listed in the register? (In the Jio case, two inputs were missing at first; see Section 9.)
+**Check.** Is every input of the model listed in the register? (In the Telecom Leader case, two inputs were missing at first; see Section 9.)
 
 ### Principle 11: Explain why now
 
@@ -397,7 +397,7 @@ mindmap
 
 **How to apply it.** Use a table: Force · What it requires of the customer · Status · Effect on demand. Prefer official sources.
 
-**Jio example.**
+**Telecom Leader example.**
 - Insurers must decide cashless requests within 1 hour and discharge within 3 hours (IRDAI master circular, May 2024; ThePrint).
 - All insurers are on the National Health Claims Exchange, but hospitals have been slow to join (GI Council chairman, Financial Express, December 2025).
 - Private hospitals received 66% of PM-JAY's ₹1.29 lakh crore treatment value (NHA annual report via Drishti IAS).
@@ -416,7 +416,7 @@ mindmap
 - Do the capacity maths: customers per implementer per year × implementers = maximum new customers.
 - Decide the model: in-house, partners, or hybrid, and say how quality is controlled.
 
-**Jio example.** 14-day go-live (21 days with insurance links). One implementer handles about 25 go-lives a year, so 2,600 new hospitals a year need about 104 implementers across about 120 partner firms. Jio's own go-live team runs the first 50 go-lives to write the playbook.
+**Telecom Leader example.** 14-day go-live (21 days with insurance links). One implementer handles about 25 go-lives a year, so 2,600 new hospitals a year need about 104 implementers across about 120 partner firms. Telecom Leader's own go-live team runs the first 50 go-lives to write the playbook.
 
 **Check.** Does your peak-year volume fit inside your implementation capacity?
 
@@ -431,7 +431,7 @@ mindmap
 - For each phase: period, customers live, regions, channels, team, tranche, and gate criteria.
 - Make the tranches add up to the model's peak funding.
 
-**Jio example (revised plan).** ₹25 crore for the pilot, ₹35 crore for scale, ₹30 crore for national: ₹90 crore in total, equal to base-case peak funding (model output).
+**Telecom Leader example (revised plan).** ₹25 crore for the pilot, ₹35 crore for scale, ₹30 crore for national: ₹90 crore in total, equal to base-case peak funding (model output).
 
 **Check.** Do the tranches sum to peak funding, and is every gate criterion measurable?
 
@@ -446,7 +446,7 @@ mindmap
 - Sensitivity: change one driver at a time by a stated range and record the effect on final-year EBITDA and peak funding.
 - Rank drivers by impact and say which ones the pilot must test.
 
-**Jio example.** FY32 EBITDA (base ₹83.1 crore) ranges from ₹44 to ₹122 crore for ±30% new hospitals, ₹62–104 crore for ±15% price, ₹72–95 crore for ±4 points of churn, ₹76–90 crore for ±20% fixed costs, and ₹79–87 crore for ±25% acquisition cost (model output). Volume and price are the levers that matter.
+**Telecom Leader example.** FY32 EBITDA (base ₹83.1 crore) ranges from ₹44 to ₹122 crore for ±30% new hospitals, ₹62–104 crore for ±15% price, ₹72–95 crore for ±4 points of churn, ₹76–90 crore for ±20% fixed costs, and ₹79–87 crore for ±25% acquisition cost (model output). Volume and price are the levers that matter.
 
 **Check.** Is every cost and revenue driver above 10% of the total in your sensitivity table?
 
@@ -462,7 +462,7 @@ mindmap
 - After any change, search the deck and the document for the old figure.
 - Reconcile non-financial numbers too: staff counts should be affordable within the cost lines.
 
-**Jio example.** When fixed costs were halved, four slides and four document sections changed, and the roadmap staff numbers were cut from about 45 / 150 / 350 to about 30 / 80 / 150 to stay affordable.
+**Telecom Leader example.** When fixed costs were halved, four slides and four document sections changed, and the roadmap staff numbers were cut from about 45 / 150 / 350 to about 30 / 80 / 150 to stay affordable.
 
 **Check.** Search for every headline number in both files: does each appear with the same value?
 
@@ -625,7 +625,7 @@ When an input changes, rerun the model, then use the dependency map in Section 7
 
 The backup document has 12 sections. For each section below: **purpose**, **lead sentence pattern**, **required contents**, **method**, **worked example**, **pitfalls** and **done when**. Blank tables for every section are in `TEMPLATES.md`.
 
-Sections 2–11 also have a **Visuals** entry: the chart or diagram that best carries that section, shown with the Jio version.
+Sections 2–11 also have a **Visuals** entry: the chart or diagram that best carries that section, shown with the Telecom Leader version.
 
 <!-- diagram: d06_document_architecture -->
 ```mermaid
@@ -700,7 +700,7 @@ flowchart LR
 - "Billing leakage recovered: 1% of revenue; vendors cite 3–8% leakage with disconnected billing, of which we assume about a third is recovered; Low."
 - "Fixed costs: product and engineering ₹17.5–27.5 crore, G&A and partner programme ₹5–9 crore; top-down, implying about 35 rising to 50 staff; Low."
 
-**Visuals.** Rate every row with one rule (Diagram 7) and show the register as a table, not a chart. In the Jio case, 14 of the 30 rows were Low and 16 Medium; none was High, because no input was stated directly by an official source. A count of Low rows in the lead sentence does more than a chart would.
+**Visuals.** Rate every row with one rule (Diagram 7) and show the register as a table, not a chart. In the Telecom Leader case, 14 of the 30 rows were Low and 16 Medium; none was High, because no input was stated directly by an official source. A count of Low rows in the lead sentence does more than a chart would.
 
 <!-- diagram: d07_confidence_rating -->
 ```mermaid
@@ -728,7 +728,7 @@ flowchart TD
 *Diagram 7. How to rate an assumption, and what each rating obliges you to do (rating rules from the method above).*
 
 **Pitfalls.**
-- Leaving model inputs out of the register (the Jio sizing wallets and the fixed-cost build-up were missing or thin at first).
+- Leaving model inputs out of the register (the Telecom Leader sizing wallets and the fixed-cost build-up were missing or thin at first).
 - Rating judgement-based inputs as Medium.
 - Writing "team estimate" with no logic.
 
@@ -798,7 +798,7 @@ flowchart TB
 ```
 <!-- /diagram -->
 
-*Diagram 8. From two counting methods to TAM, SAM and SOM, with the Jio figures (model output).*
+*Diagram 8. From two counting methods to TAM, SAM and SOM, with the Telecom Leader figures (model output).*
 
 ![Dot chart of three market-size estimates against the range used](assets/charts/01_market_triangulation.png)
 
@@ -874,10 +874,10 @@ flowchart LR
 ```
 <!-- /diagram -->
 
-*Diagram 9. Payer and regulator forces turned into product requirements (Jio example; each force is cited in Section 12).*
+*Diagram 9. Payer and regulator forces turned into product requirements (Telecom Leader example; each force is cited in Section 12).*
 
 **Pitfalls.**
-- Attributing a statistic to the wrong programme. The Jio study first linked "about 1,000 joined, 6,000+ registered" to the claims exchange; the source tied it to the common empanelment.
+- Attributing a statistic to the wrong programme. The Telecom Leader study first linked "about 1,000 joined, 6,000+ registered" to the claims exchange; the source tied it to the common empanelment.
 - Counting incentive schemes in the base case.
 
 **Done when.** Each force names a concrete customer action and has a dated source.
@@ -897,7 +897,7 @@ flowchart LR
 - Note a company's investments in adjacent firms: they can turn a competitor into a partner.
 - Count competitors where possible (for example, the number of products listed on a marketplace) to show fragmentation.
 
-**Worked example.** About 180 cloud hospital-management products listed on one marketplace; local vendors at ₹1,500–7,000 a month; Insta by Practo at 1,250+ centres in 22+ countries, listed at about US$25 per user a month; legacy on-premise suites at ₹15–40 lakh one-time; the ₹299 government outpatient app. KareXpert, with a Reliance investment and 520+ hospitals, was treated as the likely product partner rather than a rival (sources in Section 12).
+**Worked example.** About 180 cloud hospital-management products listed on one marketplace; local vendors at ₹1,500–7,000 a month; Insta by Practo at 1,250+ centres in 22+ countries, listed at about US$25 per user a month; legacy on-premise suites at ₹15–40 lakh one-time; the ₹299 government outpatient app. KareXpert, with a parent-group investment and 520+ hospitals, was treated as the likely product partner rather than a rival (sources in Section 12).
 
 **Visuals.** A decision tree to test each asset and gap (Diagram 10), and a 2×2 positioning grid (Diagram 11). Label the grid "illustrative" unless the positions come from measured data.
 
@@ -942,7 +942,7 @@ quadrantChart
   KareXpert: [0.30, 0.86]
   Legacy on-premise: [0.14, 0.58]
   e-Sushrut at Clinic: [0.62, 0.10]
-  Jio target: [0.84, 0.80]
+  Telecom Leader target: [0.84, 0.80]
 ```
 <!-- /diagram -->
 
@@ -1011,7 +1011,7 @@ mindmap
 ```
 <!-- /diagram -->
 
-*Diagram 12. Who feels which pain in a small hospital (Jio backup document, Section 6; severity to be tested in pilot interviews).*
+*Diagram 12. Who feels which pain in a small hospital (Telecom Leader backup document, Section 6; severity to be tested in pilot interviews).*
 
 <!-- diagram: d13_roi_logic -->
 ```mermaid
@@ -1043,7 +1043,7 @@ flowchart LR
 ```
 <!-- /diagram -->
 
-*Diagram 13. How each benefit line is calculated and how the return is tested (Jio inputs; most are Low-confidence assumptions).*
+*Diagram 13. How each benefit line is calculated and how the return is tested (Telecom Leader inputs; most are Low-confidence assumptions).*
 
 ![Waterfall of the 30-bed hospital value case](assets/charts/05_roi_waterfall_30_beds.png)
 
@@ -1191,7 +1191,7 @@ flowchart LR
 
 **Method.** Implementers needed = new customers a year ÷ go-lives per implementer a year.
 
-**Worked example.** Ideal customer: an owner-run hospital with 10–50 beds, at least 30% of revenue from schemes or insurers, on paper or billing-only software, in a town with Jio coverage. Pilot clusters: Pune–Nashik, Lucknow–Kanpur, Hyderabad–Warangal. Playbook entry point: a free 2-hour claims audit on the last 30 discharges. 14-day go-live with a 3-day parallel run. About 25 go-lives per implementer a year.
+**Worked example.** Ideal customer: an owner-run hospital with 10–50 beds, at least 30% of revenue from schemes or insurers, on paper or billing-only software, in a town with Telecom Leader coverage. Pilot clusters: Pune–Nashik, Lucknow–Kanpur, Hyderabad–Warangal. Playbook entry point: a free 2-hour claims audit on the last 30 discharges. 14-day go-live with a 3-day parallel run. About 25 go-lives per implementer a year.
 
 **Visuals.** A channel map (Diagram 16), the sales playbook (Diagram 17), the onboarding journey (Diagram 18), the channel mix over time (Figure 8) and the capacity check (Figure 9).
 
@@ -1199,10 +1199,10 @@ flowchart LR
 ```mermaid
 %%{init: {"themeVariables": {"clusterBkg": "#f7f9fc", "clusterBorder": "#d0d7e2", "lineColor": "#666666"}}}%%
 flowchart LR
-  J["Jio<br/>product, cloud, claims and ABDM links,<br/>second- and third-line support, playbook, quality"]
+  J["Telecom Leader<br/>product, cloud, claims and ABDM links,<br/>second- and third-line support, playbook, quality"]
   P["Certified partners<br/>local IT firms, Marg and Tally resellers,<br/>equipment dealers, NABH consultants"]
   E["Ecosystem<br/>AHPI, IMA and nursing-home associations,<br/>insurers and TPAs, State Health Agencies"]
-  DS["Jio direct sales<br/>enterprise and SME teams<br/>with a hospital specialist"]
+  DS["Telecom Leader direct sales<br/>enterprise and SME teams<br/>with a hospital specialist"]
   IS["Inside sales and digital"]
   H1["Nursing homes<br/>10–50 beds"]
   H2["Hospitals 50–100 beds<br/>and chains"]
@@ -1218,7 +1218,7 @@ flowchart LR
 ```
 <!-- /diagram -->
 
-*Diagram 16. Who does what in the hybrid channel model, with the partner economics (Jio backup document, Section 9).*
+*Diagram 16. Who does what in the hybrid channel model, with the partner economics (Telecom Leader backup document, Section 9).*
 
 <!-- diagram: d17_sales_playbook -->
 ```mermaid
@@ -1248,7 +1248,7 @@ flowchart TB
 flowchart TB
   subgraph G["Go-live in 14 days"]
     direction LR
-    A["Day 0<br/>contract, KYC,<br/>partner assigned"] --> B["Days 1–3<br/>connectivity, devices<br/>Jio field team"] --> C["Days 3–7<br/>set-up, data migration<br/>partner"] --> D["Days 7–10<br/>role-based training<br/>partner"] --> E["Days 10–14<br/>3-day parallel run,<br/>go-live"]
+    A["Day 0<br/>contract, KYC,<br/>partner assigned"] --> B["Days 1–3<br/>connectivity, devices<br/>Telecom Leader field team"] --> C["Days 3–7<br/>set-up, data migration<br/>partner"] --> D["Days 7–10<br/>role-based training<br/>partner"] --> E["Days 10–14<br/>3-day parallel run,<br/>go-live"]
   end
   subgraph AD["Adoption, days 14–90"]
     direction LR
@@ -1349,7 +1349,7 @@ gantt
 ```
 <!-- /diagram -->
 
-*Diagram 19. Roadmap with funding released gate by gate (Jio backup document, Section 10).*
+*Diagram 19. Roadmap with funding released gate by gate (Telecom Leader backup document, Section 10).*
 
 <!-- diagram: d20_funding_gates -->
 ```mermaid
@@ -1415,7 +1415,7 @@ quadrantChart
 ```
 <!-- /diagram -->
 
-*Diagram 21. The eight Jio risks by likelihood and impact. Ratings come from the backup document's risk table; positions within a rating band are spread out for legibility only.*
+*Diagram 21. The eight Telecom Leader risks by likelihood and impact. Ratings come from the backup document's risk table; positions within a rating band are spread out for legibility only.*
 
 **Pitfalls.** Generic risks with no early-warning signal; mitigations that are not actions.
 
@@ -1569,13 +1569,13 @@ flowchart TB
 
 *Diagram 23. How the formulas chain from volume to EBITDA and peak funding (the structure of `model/gtm_model.py`).*
 
-**Modelling note.** In the Jio model, onboarding fees count as revenue but not as gross profit, while implementation is charged at full cost. The P&L is therefore more conservative than the unit economics, which net the fee against implementation cost. At full pace the difference is about ₹8 crore of EBITDA a year (model output). Decide this treatment deliberately in your own model and state it in Section 1 of the backup document.
+**Modelling note.** In the Telecom Leader model, onboarding fees count as revenue but not as gross profit, while implementation is charged at full cost. The P&L is therefore more conservative than the unit economics, which net the fee against implementation cost. At full pace the difference is about ₹8 crore of EBITDA a year (model output). Decide this treatment deliberately in your own model and state it in Section 1 of the backup document.
 
 ---
 
 ## 7. Dependency map: what to update when an input changes
 
-When you change a model input, rerun the model, then update every place below that shows an affected output. This map came from the Jio revision that halved fixed costs, which changed four slides and four document sections.
+When you change a model input, rerun the model, then update every place below that shows an affected output. This map came from the Telecom Leader revision that halved fixed costs, which changed four slides and four document sections.
 
 | Model output | Deck slides | Backup sections |
 |---|---|---|
@@ -1697,9 +1697,9 @@ flowchart TB
 
 ---
 
-## 9. Lessons learned from the Jio case
+## 9. Lessons learned from the Telecom Leader case
 
-Each lesson records what happened, why it mattered, and the rule it produced. Lessons 1–8 are findings from reviewing the Jio study; they are this manual's own record, not external sources.
+Each lesson records what happened, why it mattered, and the rule it produced. Lessons 1–8 are findings from reviewing the Telecom Leader study; they are this manual's own record, not external sources.
 
 <!-- diagram: d26_case_timeline -->
 ```mermaid
@@ -1725,7 +1725,7 @@ flowchart LR
 ```
 <!-- /diagram -->
 
-*Diagram 26. How the Jio study evolved: the first build, four fixes and this toolkit. Lessons 1–9 below record what each fix taught.*
+*Diagram 26. How the Telecom Leader study evolved: the first build, four fixes and this toolkit. Lessons 1–9 below record what each fix taught.*
 
 | # | What happened | Why it mattered | Rule |
 |---|---|---|---|
@@ -1759,7 +1759,7 @@ The guidance in this manual rests on these assumptions. If one is wrong for your
 
 ## 11. Worked example at a glance
 
-Jio small-hospital study, revised plan of 23 November 2026 (fixed costs halved). Figures are model outputs unless a source is named.
+Telecom Leader small-hospital study, revised plan of 23 November 2026 (fixed costs halved). Figures are model outputs unless a source is named.
 
 | Item | Value |
 |---|---|
@@ -1776,7 +1776,7 @@ Jio small-hospital study, revised plan of 23 November 2026 (fixed costs halved).
 | First EBITDA-positive year | FY31 |
 | Peak funding | ₹90 crore (FY30); tranches ₹25 / ₹35 / ₹30 crore |
 | Fixed costs | Product and engineering ₹17.5–27.5 crore; G&A and partner programme ₹5–9 crore a year |
-| Jio business team | About 30 / 80 / 150 people by the end of the pilot, scale and national phases |
+| Telecom Leader business team | About 30 / 80 / 150 people by the end of the pilot, scale and national phases |
 
 The four charts that carry the case:
 
@@ -1793,7 +1793,7 @@ The four charts that carry the case:
 
 ## 12. Sources
 
-Sources behind the factual figures in the worked example. All were used for the Jio study in November 2026. Practitioner guidance in this manual has no single source and is marked as such in the text.
+Sources behind the factual figures in the worked example. All were used for the Telecom Leader study in November 2026. Practitioner guidance in this manual has no single source and is marked as such in the text.
 
 **Market size and hospital economics**
 - [NIPFP Working Paper 254: private hospitals by bed size, ROHINI data](https://www.nipfp.org.in/media/medialibrary/2019/02/WP_254_2019.pdf) (2019)
@@ -1816,12 +1816,12 @@ Sources behind the factual figures in the worked example. All were used for the 
 - [Insta by Practo company page](https://www.linkedin.com/showcase/insta-by-practo)
 - [SaaSworthy: Insta HMS price per user](https://www.saasworthy.com/product/clinizy-care/pricing)
 - [GetApp: KareXpert](https://www.getapp.sg/software/2049133/smart-hospital)
-- [YourStory: Reliance (RIIHL) investment in KareXpert](https://yourstory.com/companies/karexpert/amp)
+- [YourStory: the parent group's investment in KareXpert](https://yourstory.com/companies/karexpert/amp)
 
 **The company and comparables**
-- [TelecomTalk: Jio fixed broadband 28.6 million, AirFiber 14 million](https://telecomtalk.info/jioairfiber-crosses-14million-drives-75broadband-additions/1009792/) (June 2026 quarter)
-- [5paisa: Jio Platforms customers from the DRHP](https://www.5paisa.com/blog/jio-platforms-by-the-numbers-5244-crore-customers-2685-crore-5g-users-and-its-network-scale) (2026)
-- [JioHealthHub](https://healthhub.jio.com/healthhub/)
+- [TelecomTalk: Telecom Leader fixed broadband 28.6 million, fixed wireless 14 million](https://telecomtalk.info/jioairfiber-crosses-14million-drives-75broadband-additions/1009792/) (June 2026 quarter)
+- [5paisa: Telecom Leader customers from the DRHP](https://www.5paisa.com/blog/jio-platforms-by-the-numbers-5244-crore-customers-2685-crore-5g-users-and-its-network-scale) (2026)
+- [Telecom Leader's consumer health app](https://healthhub.jio.com/healthhub/)
 - [SoftwareSuggest: Marg ERP users and partner centres](https://www.softwaresuggest.com/marg-pharma-distribution)
 - [Inc42: HealthPlix revenue, FY25](https://inc42.com/company/healthplix/overview/)
 
@@ -1883,4 +1883,4 @@ Sources behind the factual figures in the worked example. All were used for the 
 | 23 | Volume to EBITDA and peak funding | Driver tree | 6 |
 | 24 | Change procedure | Process flow | 7 |
 | 25 | Five review passes | Process flow | 8 |
-| 26 | How the Jio study evolved | Grouped timeline | 9 |
+| 26 | How the Telecom Leader study evolved | Grouped timeline | 9 |
